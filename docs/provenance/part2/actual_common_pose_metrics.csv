@@ -1,0 +1,4 @@
+dataset,scope,count,full_ATE_RMSE,sparse_ATE_RMSE,trajectory_comparison_supported,names,alignment
+Waymo-405841,native_keyframes,7,0.40377480651454867,1.2721989829541054,True,000000.png;000020.png;000030.png;000040.png;000050.png;000060.png;000070.png,Each model uses its one native non-test-camera Sim3; no refit on the common subset
+DL3DV-2,native_keyframes,1,0.025180715811061717,0.01475459322090196,False,frame_00001.png,Each model uses its one native non-test-camera Sim3; no refit on the common subset
+Re10k-1,native_keyframes,1,0.006191525075529302,0.004042005921455287,False,00000.png,Each model uses its one native non-test-camera Sim3; no refit on the common subset

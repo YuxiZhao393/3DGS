@@ -1,0 +1,966 @@
+--- a/src/reconstruction/part3/submission.py
++++ b/src/reconstruction/part3/submission.py
+@@ -1,4 +1,5 @@
+ """CPU-only preparation and resource verification before requesting a GPU."""
++from reconstruction.common.resources import resource
+ import time
+ from pathlib import Path
+ 
+@@ -19,7 +20,7 @@
+     # Resource checks happen here, before sbatch, and never invoke CUDA.
+     vendor = verify_vendor()
+     weights = verify_weights()
+-    depth_weights = ROOT / 'experiments/part2_i3dgs_20261020_191443/weights/da3-base/model.safetensors'
++    depth_weights = resource('weights.i3dgs_da3') / 'model.safetensors'
+     stat = depth_weights.stat()
+     signature = (str(depth_weights), stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)
+     if signature != _depth_signature:
+--- a/src/reconstruction/part3/prepare.py
++++ b/src/reconstruction/part3/prepare.py
+@@ -6,6 +6,7 @@
+ """
+ from __future__ import annotations
+ 
++from reconstruction.common.resources import resource
+ from pathlib import Path
+ 
+ import numpy as np
+@@ -52,7 +53,7 @@
+         raise ValueError(dataset)
+     output = Path(output).resolve()
+     output.mkdir(parents=True, exist_ok=False)
+-    base = ROOT / "experiments/part2_i3dgs_official_20261031"
++    base = resource("part3.part2_root")
+     source = base / "runs" / dataset / "sparse/native"
+     # The split manifest contains reference K too; deliberately extract names only.
+     split = read_json(base / "data" / dataset / "manifest.json")
+--- a/src/reconstruction/part3/protocol.py
++++ b/src/reconstruction/part3/protocol.py
+@@ -43,7 +43,7 @@
+ 
+ 
+ def verify_vendor():
+-    vendor = ROOT / "vendor/GeoQuery"
++    vendor = ROOT / "third_party/GeoQuery"
+     # Compute nodes may deny executing Git. The manifest was produced from a
+     # clean, checked official checkout on the login node and is frozen with
+     # each submitted source snapshot. Check the actual source bytes instead.
+--- a/src/reconstruction/part3/view_targets.py
++++ b/src/reconstruction/part3/view_targets.py
+@@ -4,6 +4,7 @@
+ uses the reference frame (the official runner's --no-normalize-world-space
+ convention); rendering keeps the original i3dgs frame and estimated K.
+ """
++from reconstruction.common.resources import resource, optional_resource
+ import importlib.util
+ import sys
+ from pathlib import Path
+@@ -14,11 +15,13 @@
+ 
+ 
+ def load_reference_module():
+-    source = ROOT / "experiments/part2_i3dgs_official_20261031/src"
++    source = ROOT / "src/reconstruction/part2/drivers/course"
+     loader_spec = importlib.util.spec_from_file_location("part3_reference_colmap_loader", source / "colmap_loader.py")
+     loader = importlib.util.module_from_spec(loader_spec)
+     loader_spec.loader.exec_module(loader)
+-    spec = importlib.util.spec_from_file_location("part3_pose_reference", source / "pose_reference.py")
++    reference_source = (ROOT/"src/reconstruction/part3/adapters/portable_reference.py"
++                        if optional_resource("part3.reference_directory") else source/"pose_reference.py")
++    spec = importlib.util.spec_from_file_location("part3_pose_reference", reference_source)
+     module = importlib.util.module_from_spec(spec)
+     # GeoQuery has a different module with the same colmap_loader name.
+     # Bind only during this import and restore the caller's module namespace.
+@@ -31,7 +34,7 @@
+             sys.modules.pop("colmap_loader", None)
+         else:
+             sys.modules["colmap_loader"] = previous
+-    module.ROOT = ROOT
++    module.ROOT = resource("part3.raw_asset_root")
+     return module
+ 
+ 
+--- a/src/reconstruction/part3/views.py
++++ b/src/reconstruction/part3/views.py
+@@ -19,7 +19,7 @@
+     identical rotations. This occurs on our real trajectories and corrupts
+     argmin matching with NaNs. The mathematical metric remains unchanged.
+     """
+-    path = ROOT / "vendor/GeoQuery/examples_geoquery/utils.py"
++    path = ROOT / "third_party/GeoQuery/examples_geoquery/utils.py"
+     spec = importlib.util.spec_from_file_location("part3_official_pose_interpolator", path)
+     module = importlib.util.module_from_spec(spec)
+     spec.loader.exec_module(module)
+--- a/src/reconstruction/part3/enhance.py
++++ b/src/reconstruction/part3/enhance.py
+@@ -1,6 +1,7 @@
+ """Load the unchanged official GeoQuery model using verified local weights."""
+ from __future__ import annotations
+ 
++from reconstruction.common.resources import resource
+ import contextlib
+ import importlib.util
+ import sys
+@@ -15,7 +16,7 @@
+     Official GeoQuery (softsplat.py) uses the 2.4 device-generic decorators; on the
+     pinned torch 2.3.1 only the CUDA-specific ``torch.cuda.amp`` versions exist. In
+     2.4 the latter are just deprecated aliases for ``device_type='cuda'``, so mapping
+-    them back is behaviour-identical and keeps vendor/GeoQuery unmodified.
++    them back is behaviour-identical and keeps third_party/GeoQuery unmodified.
+     """
+     if hasattr(torch.amp, "custom_fwd") and hasattr(torch.amp, "custom_bwd"):
+         return False
+@@ -47,8 +48,8 @@
+         from diffusers import AutoencoderKL, DDPMScheduler
+ 
+         install_torch_amp_compat(torch)
+-        base = ROOT / "checkpoints/part3"
+-        source = ROOT / "vendor/GeoQuery/src"
++        base = resource("weights.part3")
++        source = ROOT / "third_party/GeoQuery/src"
+         sys.path.insert(0, str(source))
+         spec = importlib.util.spec_from_file_location("part3_official_geoquery_model", source / "model.py")
+         module = importlib.util.module_from_spec(spec)
+--- a/src/reconstruction/part3/evaluate.py
++++ b/src/reconstruction/part3/evaluate.py
+@@ -1,6 +1,7 @@
+ """Post-hoc reference-only evaluation. Never imported by the training pipeline."""
+ from __future__ import annotations
+ 
++from reconstruction.common.resources import resource
+ import csv
+ from pathlib import Path
+ 
+@@ -45,7 +46,7 @@
+         raise FileExistsError("Evaluation already exists; refusing to replace scores")
+     training = read_json(run / "training_manifest.json")
+     cfg = read_json(run / "config.json")
+-    base = ROOT / "experiments/part2_i3dgs_official_20261031"
++    base = resource("part3.part2_root")
+     # Isolated reference loader: this module is reached after reconstruction.
+     module = load_reference_module()
+     names, reference, reference_meta = module.reference(training["dataset"])
+--- a/src/reconstruction/part3/weights.py
++++ b/src/reconstruction/part3/weights.py
+@@ -1,4 +1,5 @@
+ """Single pinned weight specification and pre-training verification."""
++from reconstruction.common.resources import resource
+ from .protocol import ROOT, read_json, sha256
+ 
+ MODELS = {
+@@ -13,7 +14,7 @@
+ 
+ def verify_weights():
+     global _verified_signature
+-    base = ROOT / "checkpoints/part3"
++    base = resource("weights.part3")
+     manifest_file = base / "download_manifest.json"
+     manifest = read_json(manifest_file)
+     if not manifest.get("complete") or set(manifest.get("models", {})) != set(MODELS):
+--- a/src/reconstruction/part3/depth.py
++++ b/src/reconstruction/part3/depth.py
+@@ -6,6 +6,7 @@
+ """
+ from __future__ import annotations
+ 
++from reconstruction.common.resources import resource
+ import sys
+ import time
+ from pathlib import Path
+@@ -24,8 +25,8 @@
+     receipt = submitted_cpu_preflight(prepared, manifest["dataset"])
+     output = prepared / "reference_depths"
+     output.mkdir(exist_ok=False)
+-    dependency = ROOT / "experiments/part2_i3dgs_20261020_191443/deps/depth-anything-3"
+-    weights = ROOT / "experiments/part2_i3dgs_20261020_191443/weights/da3-base"
++    dependency = ROOT / "third_party/depth_anything_3"
++    weights = resource("weights.i3dgs_da3")
+     sys.path.insert(0, str(dependency / "src"))
+     from depth_anything_3.api import DepthAnything3
+ 
+--- a/src/reconstruction/part3/extensions/brpo_diagnostics.py
++++ b/src/reconstruction/part3/extensions/brpo_diagnostics.py
+@@ -4,6 +4,7 @@
+ All five treatments consume the same R0 and one frozen round-1 pseudo cache.
+ Held-out RGB is only opened after every treatment has finished training.
+ """
++from reconstruction.common.resources import resource
+ import contextlib
+ import gc
+ import hashlib
+@@ -131,7 +132,7 @@
+         raise ValueError('Changed evaluation reference')
+     alignment = targets['alignment']
+     rotation, translation, scale = np.asarray(alignment['rotation']), np.asarray(alignment['translation']), alignment['scale']
+-    data = ROOT/'experiments/part2_i3dgs_official_20261031/data'/training['dataset']
++    data = resource('part3.part2_root')/'data'/training['dataset']
+     split = read_json(data/'manifest.json')
+     if split['test_names'] != training['excluded_test_names']:
+         raise ValueError('Changed evaluation split')
+--- a/src/reconstruction/part3/extensions/cover_planning/upstream.py
++++ b/src/reconstruction/part3/extensions/cover_planning/upstream.py
+@@ -18,7 +18,7 @@
+ from ...protocol import ROOT,read_json,sha256
+ 
+ COMMIT='6e5e5ef48a59f369a821802842504668eac23325'
+-VENDOR=ROOT/'vendor/cover_nbv_gym'
++VENDOR=ROOT/'third_party/cover_nbv_gym'
+ 
+ 
+ def verify_source():
+--- a/src/reconstruction/part3/extensions/brpo_consistency/mast3r.py
++++ b/src/reconstruction/part3/extensions/brpo_consistency/mast3r.py
+@@ -1,4 +1,5 @@
+ """Offline official MASt3R descriptors + reciprocal matching, without vendor edits."""
++from reconstruction.common.resources import resource
+ import gc
+ import json
+ from pathlib import Path
+@@ -23,19 +24,24 @@
+ 
+ 
+ def verify_resources(expected=None):
+-    """Use Git on CPU preparation only; workers verify the frozen file receipt."""
++    """Verify pinned source bytes on CPU; workers use the frozen resource receipt."""
+     global _resource_cache
+-    vendor = ROOT/"vendor/mast3r"
+-    model = ROOT/"checkpoints/part3/mast3r"
++    vendor = ROOT/"third_party/mast3r"
++    model = resource("weights.part3")/"mast3r"
+     if expected is None:
+-        repositories = {"mast3r": vendor, "dust3r": vendor/"dust3r", "croco": vendor/"dust3r/croco"}
+-        commits = {}
+-        for key, path in repositories.items():
+-            commits[key] = subprocess.check_output(["git", "-C", str(path), "rev-parse", "HEAD"], text=True).strip()
+-            if commits[key] != SOURCE_COMMITS[key]:
+-                raise ValueError("Unexpected official MASt3R source revision: "+key)
+-            if subprocess.check_output(["git", "-C", str(path), "diff", "HEAD", "--"], text=True).strip():
+-                raise ValueError("Official MASt3R source was edited: "+key)
++        # Source archives have no nested Git metadata. Verify the pinned source
++        # bytes instead of accidentally reading the public project's HEAD.
++        source_manifest = ROOT/'configs/part3/mast3r_source_sha256.json'
++        frozen = json.loads(source_manifest.read_text())
++        if frozen['source_commits'] != SOURCE_COMMITS:
++            raise ValueError('Different pinned MASt3R source revisions')
++        for name, digest in frozen['files'].items():
++            relative = Path(name)
++            if relative.is_absolute() or '..' in relative.parts:
++                raise ValueError('Unsafe MASt3R manifest path')
++            if sha256(vendor/relative) != digest:
++                raise ValueError('Official MASt3R source changed: '+name)
++        commits = dict(SOURCE_COMMITS)
+     else:
+         if expected.get("source_commits") != SOURCE_COMMITS or expected.get("revision") != REVISION:
+             raise ValueError("Different CPU-prepared MASt3R revision")
+@@ -65,7 +71,7 @@
+ 
+ 
+ def import_official():
+-    vendor = ROOT/"vendor/mast3r"
++    vendor = ROOT/"third_party/mast3r"
+     # CroCo uses the generic top-level name `models`; never silently use another repo's.
+     existing = sys.modules.get("models")
+     if existing is not None:
+--- a/src/reconstruction/part3/extensions/brpo_consistency/evaluate.py
++++ b/src/reconstruction/part3/extensions/brpo_consistency/evaluate.py
+@@ -1,6 +1,7 @@
+ """Post-hoc reference-only evaluation. Never imported by the training pipeline."""
+ from __future__ import annotations
+ 
++from reconstruction.common.resources import resource
+ import csv
+ from pathlib import Path
+ 
+@@ -45,7 +46,7 @@
+         raise FileExistsError("Evaluation already exists; refusing to replace scores")
+     training = read_json(run / "training_manifest.json")
+     cfg = read_json(run / "config.json")
+-    base = ROOT / "experiments/part2_i3dgs_official_20261031"
++    base = resource("part3.part2_root")
+     # Isolated reference loader: this module is reached after reconstruction.
+     module = load_reference_module()
+     names, reference, reference_meta = module.reference(training["dataset"])
+--- a/src/reconstruction/part3/extensions/agentic/cli_v4.py
++++ b/src/reconstruction/part3/extensions/agentic/cli_v4.py
+@@ -12,7 +12,7 @@
+ 
+ def source_identity():
+     source=Path(os.environ.get('CV_PART3_SOURCE_ROOT',ROOT))
+-    files=list((Path(__file__).parent).glob('*.py'))+[source/'operations/autonomous_model_server.py']
++    files=list((Path(__file__).parent).glob('*.py'))+[source/'scripts/part3/agent/model_server.py']
+     return {str(p.relative_to(ROOT)):sha256(p) for p in files}
+ 
+ def run(config,prepared,output,r0):
+--- a/src/reconstruction/part3/extensions/agentic/autonomous_session.py
++++ b/src/reconstruction/part3/extensions/agentic/autonomous_session.py
+@@ -16,7 +16,7 @@
+ class Bridge:
+     def __init__(self,folder,resources,options):
+         self.log=(folder/'model.log').open('x');source=Path(os.environ.get('CV_PART3_SOURCE_ROOT',ROOT));self.options=options
+-        self.process=subprocess.Popen(['bash',str(source/'scripts/part3/agentic_runtime.sh'),str(source/'operations/autonomous_model_server.py'),
++        self.process=subprocess.Popen(['bash',str(source/'scripts/part3/agentic_runtime.sh'),str(source/'scripts/part3/agent/model_server.py'),
+             '--model-directory',resources['directory']],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=self.log,text=True,bufsize=1,cwd=ROOT)
+         self.lines=queue.Queue()
+         def read_lines():
+--- a/src/reconstruction/part1/drivers/course/prepare_raw.py
++++ b/src/reconstruction/part1/drivers/course/prepare_raw.py
+@@ -1,4 +1,5 @@
+ """Independently prepare raw pixels using supplied intrinsics, never reference poses."""
++from reconstruction.common.paths import asset_root, case_root
+ import hashlib
+ import json
+ from pathlib import Path
+@@ -6,7 +7,7 @@
+ import shutil
+ import time
+ 
+-ROOT = Path('/hpc2hdd/home/aiaa4220_003/CV')
++ROOT = asset_root()
+ SOURCES = {'Waymo-405841': '405841/FRONT/rgb', 'DL3DV-2': 'DL3DV-2/rgb',
+            'Re10k-1': 'Re10k-1/images'}
+ COUNTS = {'Waymo-405841': 199, 'DL3DV-2': 306, 'Re10k-1': 279}
+--- a/src/reconstruction/part1/drivers/course/pose_math.py
++++ b/src/reconstruction/part1/drivers/course/pose_math.py
+@@ -1,4 +1,5 @@
+ """Camera convention and proper Sim(3)/pose errors; evaluation-only module."""
++from reconstruction.common.paths import asset_root, case_root
+ import hashlib
+ import json
+ from pathlib import Path
+@@ -7,7 +8,7 @@
+ import numpy as np
+ from scipy.spatial.transform import Rotation
+ 
+-ROOT = Path('/hpc2hdd/home/aiaa4220_003/CV')
++ROOT = asset_root()
+ EXP = Path(__file__).resolve().parent.parent
+ sys.path.insert(0, str(EXP/'src'))
+ from colmap_loader import read_extrinsics_binary
+--- a/src/reconstruction/part1/drivers/course/vggt_policy.py
++++ b/src/reconstruction/part1/drivers/course/vggt_policy.py
+@@ -1,10 +1,11 @@
+ """VGGT depth confidence >=2; retain 1024->518, global sampling and RGB-region mask."""
++from reconstruction.common.paths import asset_root, case_root
+ from pathlib import Path
+ import sys
+ import numpy as np
+ import torch.nn.functional as F
+ 
+-CV=Path('/hpc2hdd/home/aiaa4220_003/CV')
++CV=asset_root()
+ sys.path.insert(0,str(CV/'vendor/vggt'))
+ from vggt.utils.helper import randomly_limit_trues
+ 
+--- a/src/reconstruction/part1/drivers/course/common.py
++++ b/src/reconstruction/part1/drivers/course/common.py
+@@ -1,8 +1,9 @@
++from reconstruction.common.paths import asset_root, case_root
+ import hashlib,json,os,subprocess,time
+ from pathlib import Path
+ 
+-ROOT=Path(__file__).resolve().parents[1]
+-CV=ROOT.parents[1]
++ROOT=case_root()
++CV=asset_root()
+ HOME=CV.parent
+ PY_VGGT=CV/'envs/vggt/bin/python'
+ PY_GS=HOME/'.conda/envs/gs-part1/bin/python'
+--- a/src/reconstruction/part1/drivers/course/initialize_fresh.py
++++ b/src/reconstruction/part1/drivers/course/initialize_fresh.py
+@@ -3,6 +3,7 @@
+ Inputs are independently prepared from raw images for this method. No prior
+ scene predictions or COLMAP calibrated images are read.
+ """
++from reconstruction.common.paths import asset_root, case_root
+ import argparse
+ import hashlib
+ import json
+@@ -18,7 +19,7 @@
+ from foundation_geometry import unproject, write_colmap
+ from vggt_policy import resize_for_model, select_global_masks
+ 
+-ROOT = Path("/hpc2hdd/home/aiaa4220_003/CV")
++ROOT = asset_root()
+ 
+ 
+ def main():
+--- a/src/reconstruction/part1/drivers/course/omega_policy.py
++++ b/src/reconstruction/part1/drivers/course/omega_policy.py
+@@ -1,9 +1,10 @@
+ """Omega's existing MipNeRF360 policy, using frozen official numerical helpers."""
+ import ast
+ from pathlib import Path
++from reconstruction.common.paths import PROJECT
+ import numpy as np
+ 
+-VENDOR=Path('/hpc2hdd/home/aiaa4220_003/CV/vendor/vggt-omega')
++VENDOR=PROJECT/'third_party/vggt_omega'
+ 
+ def official_function(path,name):
+     tree=ast.parse(path.read_text())
+--- a/src/reconstruction/part1/drivers/course_initializer/prepare_raw.py
++++ b/src/reconstruction/part1/drivers/course_initializer/prepare_raw.py
+@@ -1,4 +1,5 @@
+ """Independently prepare raw pixels using supplied intrinsics, never reference poses."""
++from reconstruction.common.paths import asset_root, case_root
+ import hashlib
+ import json
+ from pathlib import Path
+@@ -6,7 +7,7 @@
+ import shutil
+ import time
+ 
+-ROOT = Path('/hpc2hdd/home/aiaa4220_003/CV')
++ROOT = asset_root()
+ SOURCES = {'Waymo-405841': '405841/FRONT/rgb', 'DL3DV-2': 'DL3DV-2/rgb',
+            'Re10k-1': 'Re10k-1/images'}
+ COUNTS = {'Waymo-405841': 199, 'DL3DV-2': 306, 'Re10k-1': 279}
+--- a/src/reconstruction/part1/drivers/course_initializer/initialize_fresh.py
++++ b/src/reconstruction/part1/drivers/course_initializer/initialize_fresh.py
+@@ -3,6 +3,7 @@
+ Inputs are independently prepared from raw images for this method. No prior
+ scene predictions or COLMAP calibrated images are read.
+ """
++from reconstruction.common.paths import asset_root, case_root
+ import argparse
+ import hashlib
+ import json
+@@ -17,7 +18,7 @@
+ 
+ from foundation_geometry import unproject, write_colmap
+ 
+-ROOT = Path("/hpc2hdd/home/aiaa4220_003/CV")
++ROOT = asset_root()
+ 
+ 
+ def main():
+--- a/src/reconstruction/part1/drivers/waymo_initializer/prepare_raw.py
++++ b/src/reconstruction/part1/drivers/waymo_initializer/prepare_raw.py
+@@ -1,4 +1,5 @@
+ """Independently prepare raw pixels using supplied intrinsics, never reference poses."""
++from reconstruction.common.paths import asset_root, case_root
+ import hashlib
+ import json
+ from pathlib import Path
+@@ -6,7 +7,7 @@
+ import shutil
+ import time
+ 
+-ROOT = Path('/hpc2hdd/home/aiaa4220_003/CV')
++ROOT = asset_root()
+ SOURCES = {'Waymo-405841': '405841/FRONT/rgb', 'DL3DV-2': 'DL3DV-2/rgb',
+            'Re10k-1': 'Re10k-1/images'}
+ COUNTS = {'Waymo-405841': 199, 'DL3DV-2': 306, 'Re10k-1': 279}
+--- a/src/reconstruction/part1/drivers/waymo_initializer/initialize_fresh.py
++++ b/src/reconstruction/part1/drivers/waymo_initializer/initialize_fresh.py
+@@ -3,6 +3,7 @@
+ Inputs are independently prepared from raw images for this method. No prior
+ scene predictions or COLMAP calibrated images are read.
+ """
++from reconstruction.common.paths import asset_root, case_root
+ import argparse
+ import hashlib
+ import json
+@@ -17,7 +18,7 @@
+ 
+ from foundation_geometry import unproject, write_colmap
+ 
+-ROOT = Path("/hpc2hdd/home/aiaa4220_003/CV")
++ROOT = asset_root()
+ 
+ 
+ def main():
+--- a/src/reconstruction/part2/drivers/course/pose_reference.py
++++ b/src/reconstruction/part2/drivers/course/pose_reference.py
+@@ -1,4 +1,5 @@
+ """Camera convention and proper Sim(3)/pose errors; evaluation-only module."""
++from reconstruction.common.paths import asset_root, case_root
+ import hashlib
+ import json
+ from pathlib import Path
+@@ -7,7 +8,7 @@
+ import numpy as np
+ from scipy.spatial.transform import Rotation
+ 
+-ROOT = Path('/hpc2hdd/home/aiaa4220_003/CV')
++ROOT = asset_root()
+ from colmap_loader import read_extrinsics_binary
+ 
+ SOURCES = {'Waymo-405841': '405841/FRONT/rgb', 'DL3DV-2': 'DL3DV-2/rgb',
+--- a/src/reconstruction/part2/drivers/course/run_case.py
++++ b/src/reconstruction/part2/drivers/course/run_case.py
+@@ -1,8 +1,9 @@
+ """Official native reconstruction only; independent post-run validation, no refinement."""
++from reconstruction.common.paths import asset_root, case_root
+ import argparse,hashlib,json,os,random,sys,threading,time,traceback
+ from pathlib import Path
+ import numpy as np
+-ROOT=Path(__file__).resolve().parents[1]
++ROOT=case_root()
+ p=argparse.ArgumentParser();p.add_argument('dataset',choices=['Waymo-405841','DL3DV-2','Re10k-1']);p.add_argument('setting',choices=['full','sparse']);p.add_argument('--case-tag');cli=p.parse_args()
+ source=ROOT/'data'/cli.dataset/cli.setting
+ manifest=json.loads((ROOT/'data'/cli.dataset/'manifest.json').read_text())
+--- a/src/reconstruction/part2/drivers/course/evaluate_case.py
++++ b/src/reconstruction/part2/drivers/course/evaluate_case.py
+@@ -1,8 +1,9 @@
+ """Post-hoc GT-only global Sim(3) pose/NVS evaluation of frozen i3dgs models."""
++from reconstruction.common.paths import asset_root, case_root
+ import argparse,json,sys,os,math,time,traceback,csv,hashlib
+ from pathlib import Path
+ import numpy as np
+-R=Path(__file__).resolve().parents[1]
++R=case_root()
+ # Evaluation only: reference poses never enter run_case or the official reconstruction.
+ from pose_reference import reference,umeyama,align_poses,angle_degrees,stats
+ p=argparse.ArgumentParser();p.add_argument('dataset');p.add_argument('setting');p.add_argument('--smoke',action='store_true');p.add_argument('--case-tag');cli=p.parse_args()
+--- a/src/reconstruction/part1/drivers/mip_common/pose_reference.py
++++ b/src/reconstruction/part1/drivers/mip_common/pose_reference.py
+@@ -1,4 +1,5 @@
+ """Camera convention and proper Sim(3)/pose errors; evaluation-only module."""
++from reconstruction.common.paths import asset_root, case_root
+ import hashlib
+ import json
+ from pathlib import Path
+@@ -7,7 +8,7 @@
+ import numpy as np
+ from scipy.spatial.transform import Rotation
+ 
+-ROOT = Path('/hpc2hdd/home/aiaa4220_003/CV')
++ROOT = asset_root()
+ from colmap_loader import read_extrinsics_binary
+ 
+ SOURCES = {'Waymo-405841': '405841/FRONT/rgb', 'DL3DV-2': 'DL3DV-2/rgb',
+--- a/src/reconstruction/part1/drivers/mip_common/experiment.py
++++ b/src/reconstruction/part1/drivers/mip_common/experiment.py
+@@ -1,4 +1,5 @@
+ """Shared I/O and independent evaluation. Reference poses are evaluation-only."""
++from reconstruction.common.paths import asset_root, case_root
+ import hashlib
+ import json
+ import os
+@@ -9,9 +10,9 @@
+ from colmap_loader import read_extrinsics_binary
+ from pose_reference import umeyama, align_poses, validate_poses, stats, angle_degrees
+ 
+-ROOT = Path(__file__).resolve().parents[1]
+-HOME = ROOT.parents[2]
+-CV = HOME / 'CV'
++ROOT = case_root()
++HOME = asset_root().parent
++CV = asset_root()
+ SCENES = ['bicycle','bonsai','counter','flowers','garden','kitchen','room','stump','treehill']
+ 
+ 
+--- a/src/reconstruction/part1/drivers/mip_tau2_common/pose_reference.py
++++ b/src/reconstruction/part1/drivers/mip_tau2_common/pose_reference.py
+@@ -1,4 +1,5 @@
+ """Camera convention and proper Sim(3)/pose errors; evaluation-only module."""
++from reconstruction.common.paths import asset_root, case_root
+ import hashlib
+ import json
+ from pathlib import Path
+@@ -7,7 +8,7 @@
+ import numpy as np
+ from scipy.spatial.transform import Rotation
+ 
+-ROOT = Path('/hpc2hdd/home/aiaa4220_003/CV')
++ROOT = asset_root()
+ from colmap_loader import read_extrinsics_binary
+ 
+ SOURCES = {'Waymo-405841': '405841/FRONT/rgb', 'DL3DV-2': 'DL3DV-2/rgb',
+--- a/src/reconstruction/part1/drivers/mip_tau2_common/experiment.py
++++ b/src/reconstruction/part1/drivers/mip_tau2_common/experiment.py
+@@ -1,4 +1,5 @@
+ """Shared I/O and independent evaluation. Reference poses are evaluation-only."""
++from reconstruction.common.paths import asset_root, case_root
+ import hashlib
+ import json
+ import os
+@@ -9,8 +10,8 @@
+ from colmap_loader import read_extrinsics_binary
+ from pose_reference import umeyama, align_poses, validate_poses, stats, angle_degrees
+ 
+-ROOT = Path(__file__).resolve().parents[1]
+-CV = Path('/hpc2hdd/home/aiaa4220_003/CV')
++ROOT = case_root()
++CV = asset_root()
+ HOME = CV.parent
+ SCENES = ['bicycle','bonsai','counter','flowers','garden','kitchen','room','stump','treehill']
+ 
+--- a/src/reconstruction/part2/drivers/mip_common/pose_reference.py
++++ b/src/reconstruction/part2/drivers/mip_common/pose_reference.py
+@@ -1,4 +1,5 @@
+ """Camera convention and proper Sim(3)/pose errors; evaluation-only module."""
++from reconstruction.common.paths import asset_root, case_root
+ import hashlib
+ import json
+ from pathlib import Path
+@@ -7,7 +8,7 @@
+ import numpy as np
+ from scipy.spatial.transform import Rotation
+ 
+-ROOT = Path('/hpc2hdd/home/aiaa4220_003/CV')
++ROOT = asset_root()
+ from colmap_loader import read_extrinsics_binary
+ 
+ SOURCES = {'Waymo-405841': '405841/FRONT/rgb', 'DL3DV-2': 'DL3DV-2/rgb',
+--- a/src/reconstruction/part2/drivers/mip_common/experiment.py
++++ b/src/reconstruction/part2/drivers/mip_common/experiment.py
+@@ -1,4 +1,5 @@
+ """Shared I/O and independent evaluation. Reference poses are evaluation-only."""
++from reconstruction.common.paths import asset_root, case_root
+ import hashlib
+ import json
+ import os
+@@ -9,9 +10,9 @@
+ from colmap_loader import read_extrinsics_binary
+ from pose_reference import umeyama, align_poses, validate_poses, stats, angle_degrees
+ 
+-ROOT = Path(__file__).resolve().parents[1]
+-HOME = ROOT.parents[2]
+-CV = HOME / 'CV'
++ROOT = case_root()
++HOME = asset_root().parent
++CV = asset_root()
+ SCENES = ['bicycle','bonsai','counter','flowers','garden','kitchen','room','stump','treehill']
+ 
+ 
+--- a/scripts/paper/build_diagnostic_examples.py
++++ b/scripts/paper/build_diagnostic_examples.py
+@@ -47,7 +47,7 @@
+         fig.suptitle(scene+' · '+name+' · fixed 45k endpoint · diagnostic selected view',fontsize=11,weight='bold')
+         fig.subplots_adjust(left=.02,right=.93,bottom=.07,top=.94,wspace=.08,hspace=.25)
+         bar=fig.colorbar(heat,cax=fig.add_axes([.95,.09,.012,.21]));bar.set_label('Mean |RGB − reference|')
+-        output=ROOT/'assets/figures/part1'/('diagnostic_'+scene)
++        output=ROOT/'assets/comparisons/part1'/('diagnostic_'+scene)
+         for ext in ['png','pdf','svg']:fig.savefig(str(output)+'.'+ext,dpi=220,bbox_inches='tight')
+         plt.close(fig)
+         manifest.append(dict(scene=scene,frame=name,selection='Among the three committed first/middle/last test identities, maximize mean VGGT-minus-COLMAP absolute RGB error over a fixed square window and 13x13 grid. Diagnostic illustration, not representative average.',
+@@ -55,8 +55,8 @@
+             error_map='Per-pixel mean absolute RGB difference on [0,1], shared magma scale [0,.2] for all methods, clipping above .2.',
+             source_images=selected,checkpoint_step=45000,camera_protocol='Each method uses its own native estimated test camera; differences combine pose and appearance.'))
+     # Preserve the first already-published fixed-test example and its original crop.
+-    image=Image.open(ROOT/'assets/figures/part2/Re10k-1_comparison.png')
+-    image.crop((0,0,image.width,image.height//3)).save(ROOT/'assets/figures/part2/Re10k-1_coverage_failure.png')
++    image=Image.open(ROOT/'assets/comparisons/part2/Re10k-1_comparison.png')
++    image.crop((0,0,image.width,image.height//3)).save(ROOT/'assets/comparisons/part2/Re10k-1_coverage_failure.png')
+     (ROOT/'assets/examples/diagnostic_selection.json').write_text(json.dumps(manifest,indent=2)+'\n')
+     print(json.dumps({'diagnostic_panels':3,'part2_first_test_example':'Re10k 00008.png','selections':[{k:r[k] for k in ['scene','frame','crop_xywh','crop_error_gap']} for r in manifest]},indent=2))
+ 
+--- a/scripts/paper/build_figures.py
++++ b/scripts/paper/build_figures.py
+@@ -21,7 +21,7 @@
+ 
+ def rows(path):return list(csv.DictReader((ROOT/path).open()))
+ def save(fig,name):
+- p=ROOT/'assets/figures'/name;p.parent.mkdir(parents=True,exist_ok=True)
++ p=ROOT/'assets/comparisons'/name;p.parent.mkdir(parents=True,exist_ok=True)
+  for ext in ['png','pdf','svg']:fig.savefig(str(p)+'.'+ext,dpi=220,bbox_inches='tight')
+  plt.close(fig)
+ def grid(ax):ax.grid(axis='y',zorder=0);ax.set_axisbelow(True)
+@@ -40,7 +40,7 @@
+  save(fig,'overview/pipeline')
+ 
+ def part1():
+- data=rows('results/part1/tables/part1_latest_36.csv')
++ data=rows('results/tables/part1/part1_latest_36.csv')
+  fig,axes=plt.subplots(1,3,figsize=(12,3.1))
+  for ax,cohort,scenes in [(axes[0],'course',SCENES),(axes[1],'mipnerf360',MIP)]:
+   for j,m in enumerate(METHODS):
+@@ -53,7 +53,7 @@
+   axes[2].scatter([float(r['initialization_seconds']) for r in selected],[float(r['PSNR']) for r in selected],label=m,color=COLORS[m],alpha=.8,s=28)
+  axes[2].set(xscale='log',xlabel='Initialization time (s; log scale)',ylabel='Native-camera PSNR (dB) ↑',title='Mip-NeRF 360: speed / quality');axes[2].grid(alpha=.6)
+  axes[0].legend(frameon=False,ncol=3,fontsize=8,loc='lower left');fig.tight_layout();save(fig,'part1/quality_runtime')
+- convergence=rows('results/part1/tables/part1_course_convergence.csv');loss=rows('results/part1/tables/training_loss.csv')
++ convergence=rows('results/tables/part1/part1_course_convergence.csv');loss=rows('results/tables/part1/training_loss.csv')
+  fig,axes=plt.subplots(2,3,figsize=(11.5,5.7))
+  for j,s in enumerate(SCENES):
+   for m in METHODS:
+@@ -67,7 +67,7 @@
+   axes[1,j].set(xlabel='Iteration (×1,000)',ylabel='Training loss (10-sample mean)',yscale='log')
+   for ax in axes[:,j]:grid(ax)
+  axes[0,0].legend(frameon=False,fontsize=8);fig.tight_layout();save(fig,'part1/convergence_and_loss')
+- trajectories=json.loads((ROOT/'results/part1/trajectories.json').read_text())
++ trajectories=json.loads((ROOT/'results/tables/part1/trajectories.json').read_text())
+  fig,axes=plt.subplots(2,3,figsize=(11,6))
+  for j,s in enumerate(SCENES):
+   subset=[r for r in trajectories if r['dataset']==s];ref=np.array(subset[0]['reference']);axes[0,j].plot(ref[:,0],ref[:,2],c='#222e3e',lw=2,label='Reference')
+@@ -94,7 +94,7 @@
+   fig.tight_layout();save(fig,'part1/examples_'+s)
+ 
+ def part2():
+- data=rows('results/part2/tables/part2_latest_24.csv')
++ data=rows('results/tables/part2/part2_latest_24.csv')
+  fig,axes=plt.subplots(1,3,figsize=(12,3.4))
+  for ax,cohort,scenes in [(axes[0],'course',SCENES),(axes[1],'mipnerf360',MIP)]:
+   for j,setting in enumerate(['full','sparse']):
+@@ -110,7 +110,7 @@
+  fig.tight_layout();save(fig,'part2/quality_and_registration')
+ 
+ def part3():
+- data=rows('results/part3/tables/all_stage_metrics.csv')
++ data=rows('results/tables/part3/all_stage_metrics.csv')
+  def series(scene,arm,control=False):
+   return sorted([r for r in data if r['dataset']==scene and r['arm']==arm and (r['stage'].startswith('control_R') if control else r['stage'].startswith('R')) and int(r['step'])<=14000],key=lambda r:int(r['step']))
+  fig,axes=plt.subplots(3,3,figsize=(11.5,8.0))
+@@ -126,11 +126,11 @@
+  # Paired per-view differences show both successes and failures, not only means.
+  fig,axes=plt.subplots(1,3,figsize=(11.5,3.1))
+  for ax,s in zip(axes,SCENES):
+-  v=rows('results/part3/tables/'+s+'_paired_test_PSNR.csv');delta=np.sort([float(r['delta_PSNR']) for r in v])
++  v=rows('results/tables/part3/'+s+'_paired_test_PSNR.csv');delta=np.sort([float(r['delta_PSNR']) for r in v])
+   ax.bar(range(len(delta)),delta,color=['#34977a' if x>=0 else '#b65b7b' for x in delta],width=.85)
+   ax.axhline(0,c='#59687a',lw=.7);ax.set(title=s,xlabel='Test views sorted by paired difference',ylabel='BRPO − GeoQuery PSNR (dB)');grid(ax)
+  fig.tight_layout();save(fig,'part3/paired_view_deltas')
+- runtime=rows('results/part3/tables/runtime.csv')
++ runtime=rows('results/tables/part3/runtime.csv')
+  fig,ax=plt.subplots(figsize=(8,3.1));labels=[];gen=[];opt=[]
+  for s in SCENES:
+   for arm in ['diffusion','brpo_aligned6']:
+--- a/scripts/paper/build_reports.py
++++ b/scripts/paper/build_reports.py
+@@ -28,9 +28,9 @@
+    if i==30:
+     text='Qwen3.5-27B 已通过 ModelScope 下载并完成 24 个文件的完整性确认（11 个权重分片；55.59 GB），CPU tokenizer、图像处理器、模型结构与 JSON 语法适配检查通过。三课程场景作业 14341275 已提交；本发布快照中没有完成 GPU 推理和独立测试评价的质量指标，因此 Agentic 表格保持待补。CPU 适配不是 GPU 成功或质量提高的证据。'
+    if i==64:
+-    text='本 GitHub 目录中的 demo/index.html 提供当前渲染对比、逐轮 GIF 和可旋转的抽样高斯中心预览。预览不是完整高斯渲染，也不是表面几何真值；各模型独立居中缩放，仅对显示样本剔除最外侧 2% 半径，不改变原模型。PNG、PDF、SVG 图和机器可读数据可直接用于论文排版。'
++    text='本 GitHub 目录中的 assets/demo/index.html 提供当前渲染对比、逐轮 GIF 和可旋转的抽样高斯中心预览。预览不是完整高斯渲染，也不是表面几何真值；各模型独立居中缩放，仅对显示样本剔除最外侧 2% 半径，不改变原模型。PNG、PDF、SVG 图和机器可读数据可直接用于论文排版。'
+    if i==65:
+-    text='GitHub 目录保留源码、配置、指标、逐图评价、精选图像、来源及轻量点云；不包含完整 PLY、真实训练序列、预训练权重、环境和可续训 R0。它们仍在原服务器或独立迁移包中。重跑需要导入确切 R0（含 Adam/RNG）、相机/深度、完整数据与离线模型。历史冻结代码保留原路径约定，迁移边界见 docs/REPRODUCIBILITY.md。'
++    text='GitHub 目录保留源码、配置、指标、逐图评价、精选图像、来源及轻量点云；不包含完整 PLY、真实训练序列、预训练权重、环境和可续训 R0。它们仍在原服务器或独立迁移包中。重跑需要导入确切 R0（含 Adam/RNG）、相机/深度、完整数据与离线模型。当前代码通过 configs/paths.local.json 绑定外部资源；整理后的入口仅做过 CPU 检查，未重新进行 GPU 实验。迁移边界见 docs/REPRODUCIBILITY.md。'
+    text=text.replace('code/brpo_final/src/','src/').replace('code/agentic/src/','src/')
+    output.append(text+'\n')
+   elif kind=='table':
+@@ -59,17 +59,17 @@
+     output+=['**逐场景完整渲染指标（PSNR↑ / SSIM↑ / LPIPS↓；14k）**\n',mip_part3_table(),
+              '九个场景分别报告；Pending 表示尚未完成独立评价，不填0，也不跨场景计算平均值。\n']
+   elif kind=='figure':
+-   output.append('!['+b['caption']+'](../../assets/'+b['path'].replace('figures/','figures/part3/')+')\n\n'+b['caption']+'\n')
++   output.append('!['+b['caption']+'](../../assets/'+b['path'].replace('figures/','comparisons/part3/')+')\n\n'+b['caption']+'\n')
+  output+=['## 13. 新增可复核可视化\n',
+-  '![三指标逐轮曲线](../../assets/figures/part3/six_round_metrics.png)\n',
+-  '![全部测试图的配对差异](../../assets/figures/part3/paired_view_deltas.png)\n',
++  '![三指标逐轮曲线](../../assets/comparisons/part3/six_round_metrics.png)\n',
++  '![全部测试图的配对差异](../../assets/comparisons/part3/paired_view_deltas.png)\n',
+   '上图保留所有测试视角，横轴按 BRPO−普通 GeoQuery 的 PSNR 差值排序；既显示改善也显示退化。它不是跨随机种子的置信区间。\n',
+-  '![分项记录时间](../../assets/figures/part3/recorded_runtime.png)\n',
+-  '[完整逐阶段指标](../../results/part3/tables/all_stage_metrics.csv) · [可用性](../../results/part3/tables/availability.json) · [融合诊断](../../results/part3/tables/fusion_diagnostics.csv)\n']
++  '![分项记录时间](../../assets/comparisons/part3/recorded_runtime.png)\n',
++  '[完整逐阶段指标](../../results/tables/part3/all_stage_metrics.csv) · [可用性](../../results/tables/part3/availability.json) · [融合诊断](../../results/tables/part3/fusion_diagnostics.csv)\n']
+  return '\n'.join(output)
+ 
+ def main():
+- historical=(ROOT/'analysis/parts1_2_summary_20261122/report.md').read_text()
++ historical=(ROOT/'reports/archive/parts1_2_summary_20261122/report.md').read_text()
+  # Keep the full old evidence untouched; only the new report has portable navigation.
+  adapted=historical
+  # Present nine scenes separately in the current report; retain the historical original unchanged.
+@@ -78,18 +78,18 @@
+  adapted=re.sub(r'^在两版都完成的相同五场景[^\n]*\n',
+                 '两版均完成与空点云失败的场景均在上表逐项报告，不将不同成功集合合并成跨场景平均数。\n',adapted,flags=re.M)
+  for name in ['part1_latest_36.csv','part1_course_convergence.csv','part1_threshold_and_export_comparisons.csv','part1_unknown_K_control.csv','mip_vggt_threshold_5_to_2.csv']:
+-  adapted=adapted.replace(']('+name+')','](../../results/part1/tables/'+name+')')
+- adapted=adapted.replace('](part2_latest_24.csv)','](../../results/part2/tables/part2_latest_24.csv)')
+- adapted=adapted.replace('](configuration_and_provenance.json)','](../../analysis/parts1_2_summary_20261122/configuration_and_provenance.json)')
++  adapted=adapted.replace(']('+name+')','](../../results/tables/part1/'+name+')')
++ adapted=adapted.replace('](part2_latest_24.csv)','](../../results/tables/part2/part2_latest_24.csv)')
++ adapted=adapted.replace('](configuration_and_provenance.json)','](../../reports/archive/parts1_2_summary_20261122/configuration_and_provenance.json)')
+  for name in ['part1_latest_PSNR.png','part1_course_convergence.png','part2_latest_PSNR.png']:
+-  adapted=adapted.replace(']('+name+')','](../../analysis/parts1_2_summary_20261122/'+name+')')
+- adapted=re.sub(r'\[([^\]]+)\]\(\.\./\.\./experiments/[^)]+\)',r'\1（历史来源路径保存在原始报告；本目录见 configs/source_components.json）',adapted)
++  adapted=adapted.replace(']('+name+')','](../../reports/archive/parts1_2_summary_20261122/'+name+')')
++ adapted=re.sub(r'\[([^\]]+)\]\(\.\./\.\./experiments/[^)]+\)',r'\1（历史来源路径保存在原始报告；本目录见 docs/provenance/source_collection.json）',adapted)
+  p3=part3_report();write('reports/part3/report.md',p3)
+  intro='''# Generative Sparse-View 3D Reconstruction：Part 1–3 完整实验报告
+ 
+ **整理日期：2026-12-05。** 这是完整结果与方法素材报告，供最终论文筛选和引用；不是已经完成排版的课程最终论文。Part1/2 数据版本为 11 月 22 日正式总结；Part3 采用 12 月 4 日迁移包中已完成的独立评价，另记录 12 月 5 日的 27B Agentic 代码与待运行作业。
+ 
+-![项目总览](../../assets/figures/overview/pipeline.png)
++![项目总览](../../assets/comparisons/overview/pipeline.png)
+ 
+ ## 结果版本与研究问题
+ 
+@@ -128,33 +128,33 @@
+  extras='''
+ ## A.14 本次为最终论文补充的可视化
+ 
+-![Part1质量与初始化耗时](../../assets/figures/part1/quality_runtime.png)
++![Part1质量与初始化耗时](../../assets/comparisons/part1/quality_runtime.png)
+ 
+-![Part1收敛与原始训练loss](../../assets/figures/part1/convergence_and_loss.png)
++![Part1收敛与原始训练loss](../../assets/comparisons/part1/convergence_and_loss.png)
+ 
+ 上图训练loss显示10条日志样本的后向滑动均值，原始4050条样本见 training_loss.csv。它包含L1与DSSIM项，不是独立几何loss。迭代数是优化步，不是完整数据集epoch。
+ 
+-![Part1轨迹与逐帧位置误差](../../assets/figures/part1/trajectories_and_errors.png)
++![Part1轨迹与逐帧位置误差](../../assets/comparisons/part1/trajectories_and_errors.png)
+ 
+ 轨迹投影显示X–Z平面，颜色方法使用各自同一全局Sim(3)后的估计；Waymo误差以米计，另外两组保持参考任意尺度。
+ 
+-![DL3DV三方法渲染](../../assets/figures/part1/examples_DL3DV-2.png)
+-![Re10k三方法渲染](../../assets/figures/part1/examples_Re10k-1.png)
+-![Waymo三方法渲染](../../assets/figures/part1/examples_Waymo-405841.png)
++![DL3DV三方法渲染](../../assets/comparisons/part1/examples_DL3DV-2.png)
++![Re10k三方法渲染](../../assets/comparisons/part1/examples_Re10k-1.png)
++![Waymo三方法渲染](../../assets/comparisons/part1/examples_Waymo-405841.png)
+ 
+ 每图是固定测试名单排序的中间帧，下排使用相同中心30%裁剪。三方法使用各自估计测试相机，不能把差异解释为纯外观差异；完整首/中/末帧原图和选择来源见 assets/examples/selection_manifest.json。全部来自当前阈值2与Omega新导出版本。
+ 
+ ### 重点差异实例：一致裁剪与误差图
+ 
+-![Waymo诊断区域与统一色标误差](../../assets/figures/part1/diagnostic_Waymo-405841.png)
++![Waymo诊断区域与统一色标误差](../../assets/comparisons/part1/diagnostic_Waymo-405841.png)
+ 
+-![DL3DV诊断区域与统一色标误差](../../assets/figures/part1/diagnostic_DL3DV-2.png)
++![DL3DV诊断区域与统一色标误差](../../assets/comparisons/part1/diagnostic_DL3DV-2.png)
+ 
+ 以上诊断图从已保留的首/中/末三张测试身份中，在固定13×13网格上寻找VGGT相对COLMAP绝对RGB误差差距最大的方形区域，便于观察边界错位、模糊与细节差异。所有方法裁剪坐标相同，误差图统一使用[0,0.2]色标、超过上限截断显示，原始RGB不做逐方法对比度调整。它们是刻意展示困难区域的实例，不是平均场景表现；不改变固定45k模型或完整测试指标。选择规则和坐标见 assets/examples/diagnostic_selection.json。
+ 
+-![Part2质量与关键帧比例](../../assets/figures/part2/quality_and_registration.png)
++![Part2质量与关键帧比例](../../assets/comparisons/part2/quality_and_registration.png)
+ 
+-![Re10k的Full/Sparse失败实例](../../assets/figures/part2/Re10k-1_comparison.png)
++![Re10k的Full/Sparse失败实例](../../assets/comparisons/part2/Re10k-1_comparison.png)
+ 
+ Re10k示例展示共同参考测试视角上的黑色缺失与模糊。该图与关键帧/覆盖指标共同支持稀疏退化结论，不用较低的原生ATE掩盖它。
+ 
+@@ -170,13 +170,13 @@
+ - 论文主表建议分别报告Part1三方法、Part2 Full/Sparse和Part3等14k对照，不将不同协议合并成总排行榜。
+ - 主图可采用总流程、Part1质量/初始化耗时、Part2覆盖失败、Part3逐轮三指标与成功/退化实例；每幅新图同时有PNG、PDF、SVG。
+ - [论文图表索引](../../docs/FIGURES.md)记录选择与解释边界；[复现说明](../../docs/REPRODUCIBILITY.md)区分源码复查、图表重建与完整GPU重跑。
+-- [原始Part1/2报告](../../analysis/parts1_2_summary_20261122/report.md)字节保持不变；[Part3完整表](../../results/part3/tables/all_stage_metrics.csv)保留所有已完成阶段。
+-- [轻量3D与图像演示](../../demo/index.html)展示抽样高斯中心和实际渲染，不附完整数GB高斯模型。完整模型和环境仍保存在原目录，不被本次整理移动或删除。
++- [原始Part1/2报告](../../reports/archive/parts1_2_summary_20261122/report.md)字节保持不变；[Part3完整表](../../results/tables/part3/all_stage_metrics.csv)保留所有已完成阶段。
++- [轻量3D与图像演示](../../assets/demo/index.html)展示抽样高斯中心和实际渲染，不附完整数GB高斯模型。完整模型和环境仍保存在原目录，不被本次整理移动或删除。
+ - GitHub仓库地址、作者姓名及最终论文PDF在实际发布后补充，不编造项目发布或论文录用信息。
+ '''
+  write('reports/combined/report.md',combined)
+- write('reports/part1/report.md','# Part 1：初始化分析\n\n完整配置、36组表格、阈值消融与讨论见[三部分合并报告](../combined/report.md)。\n\n![质量与速度](../../assets/figures/part1/quality_runtime.png)\n\n[完整指标CSV](../../results/part1/tables/part1_latest_36.csv) · [收敛与loss](../../assets/figures/part1/convergence_and_loss.png)\n')
+- write('reports/part2/report.md','# Part 2：无位姿稀疏重建\n\n完整官方流程、24组结果、ATE与覆盖讨论见[三部分合并报告](../combined/report.md)。\n\n![质量与覆盖](../../assets/figures/part2/quality_and_registration.png)\n\n[完整指标CSV](../../results/part2/tables/part2_latest_24.csv) · [原生协议](../../docs/provenance/part2/PROTOCOL.md)\n')
++ write('reports/part1/report.md','# Part 1：初始化分析\n\n完整配置、36组表格、阈值消融与讨论见[三部分合并报告](../combined/report.md)。\n\n![质量与速度](../../assets/comparisons/part1/quality_runtime.png)\n\n[完整指标CSV](../../results/tables/part1/part1_latest_36.csv) · [收敛与loss](../../assets/comparisons/part1/convergence_and_loss.png)\n')
++ write('reports/part2/report.md','# Part 2：无位姿稀疏重建\n\n完整官方流程、24组结果、ATE与覆盖讨论见[三部分合并报告](../combined/report.md)。\n\n![质量与覆盖](../../assets/comparisons/part2/quality_and_registration.png)\n\n[完整指标CSV](../../results/tables/part2/part2_latest_24.csv) · [原生协议](../../docs/provenance/part2/PROTOCOL.md)\n')
+  print('Combined and per-part Markdown reports rebuilt.')
+ 
+ if __name__=='__main__':main()
+--- a/scripts/paper/mip_scene_tables.py
++++ b/scripts/paper/mip_scene_tables.py
+@@ -6,7 +6,7 @@
+ SCENES=('bicycle','bonsai','counter','flowers','garden','kitchen','room','stump','treehill')
+ 
+ def read(part,name):
+-    return list(csv.DictReader((ROOT/'results'/part/'tables'/name).open()))
++    return list(csv.DictReader((ROOT/'results/tables'/part/name).open()))
+ 
+ def table(headers,rows):
+     return '\n'.join(['|'+'|'.join(headers)+'|','|'+'|'.join(['---']*len(headers))+'|']+
+--- a/scripts/results.py
++++ b/scripts/results.py
+@@ -6,7 +6,7 @@
+ def main():
+  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--part',choices=['part1','part2','part3'],required=True);p.add_argument('--scene');p.add_argument('--all-stages',action='store_true');a=p.parse_args()
+  name={'part1':'part1_latest_36.csv','part2':'part2_latest_24.csv','part3':'all_stage_metrics.csv'}[a.part]
+- rows=list(csv.DictReader((ROOT/'results'/a.part/'tables'/name).open()))
++ rows=list(csv.DictReader((ROOT/'results/tables'/a.part/name).open()))
+  if a.scene:rows=[r for r in rows if r['dataset']==a.scene]
+  if a.part=='part3' and not a.all_stages:rows=[r for r in rows if r['stage'] in ['R6','control_R6','R14','control_R14']]
+  print(json.dumps(rows,ensure_ascii=False,indent=2))
+--- a/scripts/data/install_paper.py
++++ b/scripts/data/install_paper.py
+@@ -9,7 +9,7 @@
+  if not interpreter.is_file():p.error('Create the new paper venv first')
+  env={k:v for k,v in os.environ.items() if not k.lower().endswith('_proxy') and k not in ['PIP_INDEX_URL','PIP_EXTRA_INDEX_URL','PIP_PROXY']}
+  env.update(NO_PROXY='*',no_proxy='*',PIP_CONFIG_FILE='/dev/null')
+- base=[str(interpreter),'-m','pip','--isolated','install','--timeout','30','--retries','1','-r',str(ROOT/'environment/paper.txt')]
++ base=[str(interpreter),'-m','pip','--isolated','install','--timeout','30','--retries','1','-r',str(ROOT/'docs/environment/paper.txt')]
+  for index in ['https://pypi.tuna.tsinghua.edu.cn/simple','https://pypi.org/simple']:
+   print('Direct, no-proxy package index:',index,flush=True)
+   if subprocess.run(base+['--index-url',index],env=env).returncode==0:return
+--- a/scripts/part3/agent/model_server.py
++++ b/scripts/part3/agent/model_server.py
+@@ -18,7 +18,8 @@
+     from reconstruction.part3.extensions.agentic.autonomous_prompt import SYSTEM,initial_message
+     for path in observation['contact_sheets']:
+         image=Path(path).resolve(strict=True)
+-        if not image.is_relative_to(root/'results/part3') or image.suffix.lower() not in ('.jpg','.png'):
++        allowed = Path(os.environ.get('CV_AGENT_EVIDENCE_ROOT', root/'runs')).resolve()
++        if not image.is_relative_to(allowed) or image.suffix.lower() not in ('.jpg','.png'):
+             raise ValueError('Only rendered Agent evidence contact sheets are permitted')
+         if 'agentic' not in image.parts:
+             raise ValueError('Evaluation/test RGB cannot be used as model evidence')
+--- a/scripts/part3/agent/verify_model_cpu.py
++++ b/scripts/part3/agent/verify_model_cpu.py
+@@ -6,21 +6,24 @@
+ import json
+ from pathlib import Path
+ import tempfile
++import sys
++sys.path.insert(0,str(Path(__file__).resolve().parents[3]/'src'))
+ 
+ 
+ def main():
+     parser=argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('--directory',type=Path,required=True)
+     parser.add_argument('--output',type=Path,required=True)
++    parser.add_argument('--prepared-root',type=Path,required=True,help='Directory containing <course-scene>/training.json and view_targets.json')
+     parser.add_argument('--metadata-only',action='store_true')
+     args=parser.parse_args()
+-    directory=args.directory.resolve();source=Path(__file__).resolve().parents[1]
++    directory=args.directory.resolve();source=Path(__file__).resolve().parents[3]
+     import torch,transformers,xgrammar as xgr
+     from transformers import AutoConfig,AutoProcessor,Qwen3_5ForConditionalGeneration
+     from PIL import Image
+     from reconstruction.part3.extensions.agentic.autonomous_contract import initial_state,schema,DEFAULTS
+     from reconstruction.part3.protocol import ROOT,read_json,sha256,write_json
+-    spec=importlib.util.spec_from_file_location('qwen35_agent_server_cpu',source/'operations/autonomous_model_server.py')
++    spec=importlib.util.spec_from_file_location('qwen35_agent_server_cpu',source/'scripts/part3/agent/model_server.py')
+     server=importlib.util.module_from_spec(spec);spec.loader.exec_module(server)
+     manifest=read_json(directory/'modelscope_manifest.json')
+     for item in manifest['files']:
+@@ -49,8 +52,7 @@
+     compiler=xgr.GrammarCompiler(info,max_threads=4)
+     counts=[]
+     for dataset,tag in [('DL3DV-2','dl3dv'),('Re10k-1','re10k'),('Waymo-405841','waymo')]:
+-        baseline=ROOT/'results/part3/course'/dataset/f'geoquery_official6_20261129_v1_{tag}'
+-        old=Path(read_json(baseline/'provenance.json')['prepared'])
++        old=args.prepared_root/dataset
+         training=read_json(old/'training.json');plan=read_json(old/'view_targets.json')
+         state=initial_state(training,plan,1,None,DEFAULTS);state.update(candidate_rows=[],turn=1,past_round_ids=[])
+         grammar=compiler.compile_json_schema(json.dumps(schema(state)),strict_mode=True)
+--- a/scripts/part3/run.py
++++ b/scripts/part3/run.py
+@@ -6,6 +6,7 @@
+ ROOT=Path(__file__).resolve().parents[2]
+ def main():
+  p=argparse.ArgumentParser(description=__doc__)
++ p.add_argument('--paths',type=Path,default=ROOT/'configs/paths.local.json')
+  p.add_argument('--method',choices=['geoquery','brpo-aligned','agentic'],required=True)
+  p.add_argument('--config',type=Path)
+  p.add_argument('--prepared',type=Path)
+@@ -25,7 +26,7 @@
+   if a.output.exists():raise FileExistsError('Use a new output directory; completed results are preserved')
+   for path in [a.config,a.prepared/'cpu_preflight.json',a.r0_from_run]:
+    if not path.exists():raise FileNotFoundError(path)
+- env=dict(os.environ,CV_PART3_PROJECT_ROOT=str(ROOT),CV_PART3_SOURCE_ROOT=str(ROOT),PYTHONPATH=str(ROOT/'src'))
++ env=dict(os.environ,CV_PART3_PROJECT_ROOT=str(ROOT),CV_PART3_SOURCE_ROOT=str(ROOT),PYTHONPATH=str(ROOT/'src'),RECON_PATHS=str(a.paths.resolve()),CV_AGENT_EVIDENCE_ROOT=str(a.output.resolve()))
+  for key in list(env):
+   if key.lower().endswith('_proxy'):env.pop(key)
+  env.update(NO_PROXY='*',no_proxy='*',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1')
+--- a/src/reconstruction/part3/adapters/portable_reference.py
++++ b/src/reconstruction/part3/adapters/portable_reference.py
+@@ -3,6 +3,7 @@
+ import os
+ import json
+ from pathlib import Path
++from reconstruction.common.resources import resource
+ import sys
+ 
+ import numpy as np
+@@ -38,7 +39,7 @@
+ 
+ 
+ def reference(dataset):
+-    value = json.loads((ROOT / "portable/evaluation_reference" / (dataset + ".json")).read_text())
++    value = json.loads((resource("part3.reference_directory") / (dataset + ".json")).read_text())
+     return value["names"], validate_poses(np.asarray(value["poses"], dtype=float)), value["reference_meta"]
+ 
+ 

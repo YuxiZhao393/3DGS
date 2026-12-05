@@ -1,0 +1,7 @@
+{
+  "method": "COLMAP",
+  "intrinsics": "estimated_shared_PINHOLE",
+  "cohort": "course",
+  "dataset": "DL3DV-2",
+  "note": "Retain prior sequential matching and geometry options."
+}

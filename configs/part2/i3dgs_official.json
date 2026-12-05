@@ -1,0 +1,16 @@
+{
+  "method": "i3dgs",
+  "commit": "cf4d5b9762359a1d6de76fb9abf7b3dc764c1a42",
+  "seed": 0,
+  "num_iterations": 30,
+  "max_active_keyframes": 250,
+  "lr_poses": 1e-05,
+  "save_at_finetune_epoch": [],
+  "use_colmap_poses": false,
+  "reference_K_supplied": false,
+  "extra_20k": false,
+  "supplementary_localization": false,
+  "custom_update_rejection": false,
+  "endpoint": "native incremental sequence completion",
+  "note": "30 is an internal setting, not 30 total optimization steps."
+}

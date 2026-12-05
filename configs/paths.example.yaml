@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "python": {
+    "gs": "/absolute/path/to/gs-environment/bin/python",
+    "vggt": "/absolute/path/to/vggt-environment/bin/python",
+    "omega": "/absolute/path/to/omega-environment/bin/python",
+    "i3dgs": "/absolute/path/to/i3dgs-environment/bin/python"
+  },
+  "data": {
+    "course_raw": "/absolute/path/to/raw-course-datasets",
+    "course_prepared": "/absolute/path/to/prepared-course-data",
+    "mip_prepared": "/absolute/path/to/prepared-mip-data",
+    "mip_reference": "/absolute/path/to/mip-reference-json"
+  },
+  "weights": {
+    "vggt": "/absolute/path/to/vggt/model.pt",
+    "omega": "/absolute/path/to/omega/model.pt",
+    "i3dgs_da3": "/absolute/path/to/da3-base",
+    "i3dgs_da2": "/absolute/path/to/depth_anything_v2_vits.pth",
+    "part3": "/absolute/path/to/part3-weights"
+  },
+  "colmap": {
+    "executable": "/absolute/path/to/colmap-environment/bin/colmap"
+  },
+  "reference_prefix_map": {},
+  "library_dirs": {},
+  "part3": {
+    "part2_root": "/absolute/path/to/part2-native-results-and-data",
+    "raw_asset_root": "/absolute/path/to/root-containing-datasets",
+    "reference_directory": null
+  }
+}

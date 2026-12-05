@@ -1,0 +1,5 @@
+{
+  "dataset": "kitchen",
+  "cohort": "mipnerf360",
+  "split": "protocols/splits/mipnerf360/kitchen.json"
+}

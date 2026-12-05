@@ -1,0 +1,10 @@
+{
+  "part": "part2",
+  "cohort": "course",
+  "dataset": "DL3DV-2",
+  "setting": "full",
+  "backend": "course",
+  "split": "protocols/splits/course/DL3DV-2.json",
+  "native_endpoint": true,
+  "extra_refinement_steps": 0
+}

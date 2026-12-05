@@ -1,0 +1,6 @@
+{
+  "count": 16,
+  "sparse": "fixed evenly sampled non-test candidates",
+  "tests": "original_names[::8]",
+  "note": "Extension protocol, not Section 6 course strides."
+}

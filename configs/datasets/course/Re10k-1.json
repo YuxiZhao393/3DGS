@@ -1,0 +1,5 @@
+{
+  "dataset": "Re10k-1",
+  "cohort": "course",
+  "split": "protocols/splits/course/Re10k-1.json"
+}

@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "model": "Qwen/Qwen3.5-27B",
+  "directory": "/hpc2hdd/home/aiaa4220_003/CV/checkpoints/part3/qwen3.5-27b",
+  "source": "ModelScope",
+  "dtype": "bfloat16",
+  "thinking": false,
+  "grammar_constrained_json": true,
+  "transformers": "5.6.2",
+  "torch": "2.7.1+cu126",
+  "manifest_sha256": "79f779f7cf07b9ae4d38586855188b8a77aa79293e642ef77d12b93c1713cb1c",
+  "model_config_sha256": "f8d190c5b89c1521220f935d2567a587d6e291ed69066a45a106560b05a2174c",
+  "metadata_only": false,
+  "meta_model_parameters": 27356728560,
+  "vision_tensor_shape": [
+    256,
+    1536
+  ],
+  "scenes": [
+    {
+      "dataset": "DL3DV-2",
+      "real_cameras": 11,
+      "target_cameras": 36,
+      "grammar_compiled": true
+    },
+    {
+      "dataset": "Re10k-1",
+      "real_cameras": 5,
+      "target_cameras": 32,
+      "grammar_compiled": true
+    },
+    {
+      "dataset": "Waymo-405841",
+      "real_cameras": 17,
+      "target_cameras": 20,
+      "grammar_compiled": true
+    }
+  ],
+  "cuda_context_initialized": false,
+  "scope": "Real CPU tokenizer/image/template/schema verification; model class resolved, no actual model forward or GPU startup test"
+}

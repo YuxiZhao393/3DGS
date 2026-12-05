@@ -1,0 +1,30 @@
+# Private local paths, data, models, compiled environments and generated runs.
+/configs/paths.local.*
+/data/
+/datasets/
+/checkpoints/
+/envs/
+/cache/
+/runs/
+/runtime/
+/.venv*/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+*.so
+*.o
+*.a
+*.log
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.tar
+*.tar.gz
+*.zip
+# Preserve the explicitly requested original summary, including its small historical ZIP.
+!/reports/archive/parts1_2_summary_20261122/history/package_before_best_bold.zip
+.DS_Store

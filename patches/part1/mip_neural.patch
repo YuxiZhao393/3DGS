@@ -1,0 +1,203 @@
+--- a/scene/cameras.py
++++ b/scene/cameras.py
+@@ -20,8 +20,7 @@
+     def __init__(self, resolution, colmap_id, R, T, FoVx, FoVy, depth_params, image, invdepthmap,
+                  image_name, uid,
+                  trans=np.array([0.0, 0.0, 0.0]), scale=1.0, data_device = "cuda",
+-                 train_test_exp = False, is_test_dataset = False, is_test_view = False,
+-                 principal_x=0.5, principal_y=0.5
++                 train_test_exp = False, is_test_dataset = False, is_test_view = False
+                  ):
+         super(Camera, self).__init__()
+ 
+@@ -85,11 +84,7 @@
+         self.scale = scale
+ 
+         self.world_view_transform = torch.tensor(getWorld2View2(R, T, trans, scale)).transpose(0, 1).cuda()
+-        projection = getProjectionMatrix(znear=self.znear, zfar=self.zfar, fovX=self.FoVx, fovY=self.FoVy)
+-        projection[0, 2] = 2.0 * principal_x - 1.0
+-        projection[1, 2] = 2.0 * principal_y - 1.0
+-        self.principal_x, self.principal_y = principal_x, principal_y
+-        self.projection_matrix = projection.transpose(0,1).cuda()
++        self.projection_matrix = getProjectionMatrix(znear=self.znear, zfar=self.zfar, fovX=self.FoVx, fovY=self.FoVy).transpose(0,1).cuda()
+         self.full_proj_transform = (self.world_view_transform.unsqueeze(0).bmm(self.projection_matrix.unsqueeze(0))).squeeze(0)
+         self.camera_center = self.world_view_transform.inverse()[3, :3]
+         
+--- a/scene/dataset_readers.py
++++ b/scene/dataset_readers.py
+@@ -36,8 +36,6 @@
+     width: int
+     height: int
+     is_test: bool
+-    cx: float = None
+-    cy: float = None
+ 
+ class SceneInfo(NamedTuple):
+     point_cloud: BasicPointCloud
+@@ -113,8 +111,7 @@
+ 
+         cam_info = CameraInfo(uid=uid, R=R, T=T, FovY=FovY, FovX=FovX, depth_params=depth_params,
+                               image_path=image_path, image_name=image_name, depth_path=depth_path,
+-                              width=width, height=height, is_test=image_name in test_cam_names_list,
+-                              cx=float(intr.params[-2]), cy=float(intr.params[-1]))
++                              width=width, height=height, is_test=image_name in test_cam_names_list)
+         cam_infos.append(cam_info)
+ 
+     sys.stdout.write('\n')
+@@ -182,7 +179,10 @@
+     if eval:
+         if "360" in path:
+             llffhold = 8
+-        if llffhold:
++        if os.path.isfile(os.path.join(path, "test_names.txt")):
++            with open(os.path.join(path, "test_names.txt")) as fixed_test:
++                test_cam_names_list = [line.strip() for line in fixed_test if line.strip()]
++        elif llffhold:
+             print("------------LLFF HOLD-------------")
+             cam_names = [cam_extrinsics[cam_id].name for cam_id in cam_extrinsics]
+             cam_names = sorted(cam_names)
+--- a/train.py
++++ b/train.py
+@@ -10,10 +10,9 @@
+ #
+ 
+ import os
++import json
+ import time
+-
+-_TASK_TIMING = {}
+-import json
++_MIP_OBSERVATION_START = None
+ import torch
+ from random import randint
+ from utils.loss_utils import l1_loss, ssim
+@@ -28,7 +27,7 @@
+ from arguments import ModelParams, PipelineParams, OptimizationParams
+ try:
+     from torch.utils.tensorboard import SummaryWriter
+-    TENSORBOARD_FOUND = False
++    TENSORBOARD_FOUND = True
+ except ImportError:
+     TENSORBOARD_FOUND = False
+ 
+@@ -49,8 +48,8 @@
+     if not SPARSE_ADAM_AVAILABLE and opt.optimizer_type == "sparse_adam":
+         sys.exit(f"Trying to use sparse adam but it is not installed, please install the correct rasterizer using pip install [3dgs_accel].")
+ 
+-    process_start = time.perf_counter()
+-    _TASK_TIMING.update(process_start=process_start, evaluation_seconds=0.0, save_seconds=0.0)
++    global _MIP_OBSERVATION_START
++    _MIP_OBSERVATION_START = time.perf_counter()
+     first_iter = 0
+     tb_writer = prepare_output_and_logger(dataset)
+     gaussians = GaussianModel(dataset.sh_degree, opt.optimizer_type)
+@@ -76,10 +75,6 @@
+ 
+     progress_bar = tqdm(range(first_iter, opt.iterations), desc="Training progress")
+     first_iter += 1
+-    torch.cuda.synchronize()
+-    loop_start = time.perf_counter()
+-    _TASK_TIMING['setup_seconds'] = loop_start - process_start
+-    _TASK_TIMING['loop_start'] = loop_start
+     for iteration in range(first_iter, opt.iterations + 1):
+         if network_gui.conn == None:
+             network_gui.try_connect()
+@@ -150,6 +145,10 @@
+             Ll1depth = 0
+ 
+         loss.backward()
++        if iteration % 100 == 0:
++            with open(os.path.join(scene.model_path, "loss_curve.jsonl"), "a") as observer:
++                observer.write(json.dumps(dict(iteration=iteration, L1=Ll1.item(), loss=loss.item(),
++                    gaussians=len(gaussians.get_xyz), wall_seconds=time.perf_counter()-_MIP_OBSERVATION_START), allow_nan=False)+"\n")
+ 
+         iter_end.record()
+ 
+@@ -165,26 +164,10 @@
+                 progress_bar.close()
+ 
+             # Log and save
+-            if iteration % 100 == 0:
+-                with open(os.path.join(scene.model_path, 'loss_curve.jsonl'), 'a') as f:
+-                    f.write(json.dumps(dict(iteration=iteration, L1=Ll1.item(), loss=loss.item(),
+-                        gaussians=len(gaussians.get_xyz), wall_seconds=time.perf_counter()-process_start), allow_nan=False)+'\n')
+-            if iteration in testing_iterations:
+-                torch.cuda.synchronize()
+-                evaluation_start = time.perf_counter()
+-                _TASK_TIMING['sample'] = dict(wall_seconds=evaluation_start-process_start,
+-                    train_loop_seconds=evaluation_start-loop_start-_TASK_TIMING['evaluation_seconds']-_TASK_TIMING['save_seconds'],
+-                    gaussians=len(gaussians.get_xyz))
+             training_report(tb_writer, iteration, Ll1, loss, l1_loss, iter_start.elapsed_time(iter_end), testing_iterations, scene, render, (pipe, background, 1., SPARSE_ADAM_AVAILABLE, None, dataset.train_test_exp), dataset.train_test_exp)
+-            if iteration in testing_iterations:
+-                torch.cuda.synchronize()
+-                _TASK_TIMING['evaluation_seconds'] += time.perf_counter()-evaluation_start
+             if (iteration in saving_iterations):
+                 print("\n[ITER {}] Saving Gaussians".format(iteration))
+-                torch.cuda.synchronize()
+-                save_start = time.perf_counter()
+                 scene.save(iteration)
+-                _TASK_TIMING['save_seconds'] += time.perf_counter()-save_start
+ 
+             # Densification
+             if iteration < opt.densify_until_iter:
+@@ -213,16 +196,7 @@
+ 
+             if (iteration in checkpoint_iterations):
+                 print("\n[ITER {}] Saving Checkpoint".format(iteration))
+-                save_start = time.perf_counter()
+                 torch.save((gaussians.capture(), iteration), scene.model_path + "/chkpnt" + str(iteration) + ".pth")
+-                _TASK_TIMING['save_seconds'] += time.perf_counter()-save_start
+-    torch.cuda.synchronize()
+-    loop_wall = time.perf_counter()-loop_start
+-    with open(os.path.join(scene.model_path, 'training_timing.json'), 'w') as f:
+-        json.dump(dict(setup_seconds=_TASK_TIMING['setup_seconds'], loop_wall_seconds=loop_wall,
+-            online_evaluation_seconds=_TASK_TIMING['evaluation_seconds'], model_save_seconds=_TASK_TIMING['save_seconds'],
+-            train_loop_excluding_eval_save_seconds=loop_wall-_TASK_TIMING['evaluation_seconds']-_TASK_TIMING['save_seconds'],
+-            training_function_wall_seconds=time.perf_counter()-process_start, final_gaussians=len(gaussians.get_xyz)), f, indent=2)
+ 
+ def prepare_output_and_logger(args):    
+     if not args.model_path:
+@@ -274,23 +248,19 @@
+                         if iteration == testing_iterations[0]:
+                             tb_writer.add_images(config['name'] + "_view_{}/ground_truth".format(viewpoint.image_name), gt_image[None], global_step=iteration)
+                     l1_test += l1_loss(image, gt_image).mean().double()
+-                    # PSNR expects [N, C, H, W], as in metrics.py. Without the
+-                    # batch dimension it averages three separate channel PSNRs.
+-                    psnr_test += psnr(image.unsqueeze(0), gt_image.unsqueeze(0)).mean().double()
++                    psnr_test += psnr(image, gt_image).mean().double()
+                     ssim_test += ssim(image, gt_image).mean().double()
+                 psnr_test /= len(config['cameras'])
+-                l1_test /= len(config['cameras'])          
++                l1_test /= len(config['cameras'])
+                 ssim_test /= len(config['cameras'])
+-                print("\n[ITER {}] Evaluating {}: L1 {} PSNR {} SSIM {}".format(iteration, config['name'], l1_test, psnr_test, ssim_test))
+-                with open(os.path.join(scene.model_path, 'evaluation_curve.jsonl'), 'a') as curve:
+-                    curve.write(json.dumps(dict(iteration=iteration, split=config['name'],
+-                        views=len(config['cameras']), L1=l1_test.item(),
+-                        PSNR=psnr_test.item(), SSIM=ssim_test.item(),
+-                        **_TASK_TIMING['sample']), allow_nan=False) + '\n')
++                with open(os.path.join(scene.model_path, "evaluation_curve.jsonl"), "a") as observer:
++                    observer.write(json.dumps(dict(iteration=iteration, split=config["name"],
++                        views=len(config["cameras"]), PSNR=float(psnr_test), SSIM=float(ssim_test),
++                        L1=float(l1_test), wall_seconds=time.perf_counter()-_MIP_OBSERVATION_START), allow_nan=False)+"\n")          
++                print("\n[ITER {}] Evaluating {}: L1 {} PSNR {}".format(iteration, config['name'], l1_test, psnr_test))
+                 if tb_writer:
+                     tb_writer.add_scalar(config['name'] + '/loss_viewpoint - l1_loss', l1_test, iteration)
+                     tb_writer.add_scalar(config['name'] + '/loss_viewpoint - psnr', psnr_test, iteration)
+-                    tb_writer.add_scalar(config['name'] + '/loss_viewpoint - ssim', ssim_test, iteration)
+ 
+         if tb_writer:
+             tb_writer.add_histogram("scene/opacity_histogram", scene.gaussians.get_opacity, iteration)
+--- a/utils/camera_utils.py
++++ b/utils/camera_utils.py
+@@ -64,9 +64,7 @@
+                   FoVx=cam_info.FovX, FoVy=cam_info.FovY, depth_params=cam_info.depth_params,
+                   image=image, invdepthmap=invdepthmap,
+                   image_name=cam_info.image_name, uid=id, data_device=args.data_device,
+-                  train_test_exp=args.train_test_exp, is_test_dataset=is_test_dataset, is_test_view=cam_info.is_test,
+-                  principal_x=(cam_info.cx / cam_info.width if cam_info.cx is not None else 0.5),
+-                  principal_y=(cam_info.cy / cam_info.height if cam_info.cy is not None else 0.5))
++                  train_test_exp=args.train_test_exp, is_test_dataset=is_test_dataset, is_test_view=cam_info.is_test)
+ 
+ def cameraList_from_camInfos(cam_infos, resolution_scale, args, is_nerf_synthetic, is_test_dataset):
+     camera_list = []

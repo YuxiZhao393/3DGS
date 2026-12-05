@@ -1,0 +1,69 @@
+{
+  "remote": "https://github.com/graphdeco-inria/i3dgs.git",
+  "commit": "cf4d5b9762359a1d6de76fb9abf7b3dc764c1a42",
+  "source_created_from": "git archive of official commit; no previous trained model loaded",
+  "changed_files": [
+    "args.py",
+    "dataloaders/image_dataset.py",
+    "poses/depth_anything3.py",
+    "poses/feature_detector.py",
+    "poses/lighterglue_matcher.py",
+    "poses/pose_initializer.py",
+    "scene/dense_extractor.py",
+    "scene/keyframe.py",
+    "scene/mono_depth.py",
+    "scene/vpr_model.py",
+    "scripts/train_eval_all.py",
+    "train.py"
+  ],
+  "shared_offline_dependencies": {
+    "i3dgs": {
+      "commit": "cf4d5b9762359a1d6de76fb9abf7b3dc764c1a42",
+      "remote": "https://github.com/graphdeco-inria/i3dgs.git"
+    },
+    "i3dgs/submodules/Depth-Anything-V2": {
+      "commit": "a561b849ebae10a6f5ef49e26c83cbbcd36c71bf",
+      "remote": "https://github.com/DepthAnything/Depth-Anything-V2.git"
+    },
+    "i3dgs/submodules/xfeat": {
+      "commit": "e92685f57f8318b18725c5c8c0bd28c7fe188d9a",
+      "remote": "https://github.com/verlab/accelerated_features"
+    },
+    "i3dgs/submodules/diff-gaussian-rasterization": {
+      "commit": "cf4d5b9762359a1d6de76fb9abf7b3dc764c1a42",
+      "remote": "https://github.com/graphdeco-inria/i3dgs.git"
+    },
+    "i3dgs/submodules/simple-knn": {
+      "commit": "cf4d5b9762359a1d6de76fb9abf7b3dc764c1a42",
+      "remote": "https://github.com/graphdeco-inria/i3dgs.git"
+    },
+    "deps/depth-anything-3": {
+      "commit": "40674546e40144452ec93035ac77d762f4b5d16f",
+      "remote": "https://github.com/ByteDance-Seed/Depth-Anything-3.git"
+    },
+    "deps/MegaLoc": {
+      "commit": "5fe0dd697c4a70ba3e23607f6716ab3c606b16db",
+      "remote": "https://github.com/gmberton/MegaLoc.git"
+    },
+    "deps/fused-ssim": {
+      "commit": "a7c48d6dd7ac6dc39a7958c7c4452e0b10418f38",
+      "remote": "https://github.com/rahul-goel/fused-ssim.git"
+    },
+    "deps/graphdecoviewer": {
+      "commit": "e38ebe5b1aa663a0cb3e1f06a2383f9128ef56b4",
+      "remote": "https://github.com/graphdeco-inria/graphdecoviewer.git"
+    },
+    "i3dgs/submodules/xfeat/weights/xfeat.pt": {
+      "size": 6247949,
+      "sha256": "0f5187fd7bedd26c7fe6acc9685444493a165a35ecc087b33c2db3627f3ea10b"
+    },
+    "i3dgs/submodules/xfeat/weights/xfeat-lighterglue.pt": {
+      "size": 10820795,
+      "sha256": "766102df37f11189efe5b0811d1f47c72b22629b79bfabfcfff9d2a2f84654b8"
+    }
+  },
+  "old_experiments_preserved": [
+    "/hpc2hdd/home/aiaa4220_003/CV/experiments/part2_i3dgs_20261020_191443",
+    "/hpc2hdd/home/aiaa4220_003/CV/experiments/part2_i3dgs_fixed_20261030"
+  ]
+}

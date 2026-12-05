@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/chengine/nbv_gym",
+  "commit": "6e5e5ef48a59f369a821802842504668eac23325",
+  "files_sha256": {
+    "LICENSE": "77006d12b1e60d0d99a21f199f13106468e34cb9b31be59296fd8575e52a3d26",
+    "README.md": "c8d04d94567a1d8a26842a95bf519c97bc45a9936a42360ad63150a9a9481552",
+    "nbv_gym/util/coverage.py": "fa99c45990bb5fbdf163ac71fc2cdac5064eacdec660a2f7f797a4d2cbc07d75",
+    "nbv_gym/util/more_rendering.py": "df06ddb047adbe05867efde0a012afe319b2982f0413b8308a013299db241b53",
+    "nbv_gym/util/nerfstudio.py": "15e2b68541a4f4bcd34539e1300748f596444d45b04861a78bd88208d398585e",
+    "nbv_gym/model.py": "650f4d470c14d2adfd87b2ae2a0a3d836ee141a32588a045af7c7f6681dece34",
+    "nbv_gym/view_selector.py": "a2cd6c33d708bbf7f728ff2e91b12ade8367b7c37b2a6ce38fd85020c77f5492",
+    "nbv_gym/pipeline.py": "9e68bd95459f86a319601c219a3e0b684bf94030455dd4403ab866cfff2ad860"
+  },
+  "source": "Official repository files fetched at the pinned commit; original bytes and license retained."
+}

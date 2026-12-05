@@ -1,0 +1,10 @@
+{
+  "part": "part2",
+  "cohort": "mipnerf360",
+  "dataset": "bicycle",
+  "setting": "full",
+  "backend": "mip",
+  "split": "protocols/splits/mipnerf360/bicycle.json",
+  "native_endpoint": true,
+  "extra_refinement_steps": 0
+}

@@ -1,0 +1,15 @@
+{
+  "changes": {
+    "scripts/part3/agentic_runtime.sh": "Replaced HPC CUDA/compiler paths with CV_AGENT_PYTHON, CV_AGENT_BASE_SITE and optional CV_AGENT_CUDA_HOME. Frozen original retained. No scientific parameters changed.",
+    "tests/agentic/test_camera_identity.py": "Adjusted source-relative path for tests/agentic nesting.",
+    "operations/prepare_suite_cpu.py": "Machine-specific helper kept only in frozen Agentic snapshot.",
+    "operations/run_suite.py": "Machine-specific helper kept only in frozen Agentic snapshot.",
+    "src/reconstruction/__init__.py": "Project package description; no algorithm changes.",
+    "src/reconstruction/part3/release_cli.py": "New ordinary pipeline dispatch adapter.",
+    "scripts/part3/experiment.py": "New run/evaluate dispatch without GPU startup tests.",
+    "src/reconstruction/part3/README.md": "Replaced obsolete two-round navigation with current six-round/30k/27B status and release paths.",
+    "src/reconstruction/part3/__init__.py": "Updated obsolete two-round package docstring; no algorithm changes."
+  },
+  "scientific_part3_core": "The completed brpo_final shared core equals the current Agentic source bytes. No shared scientific module was overwritten with a different implementation.",
+  "new_gpu_experiments_submitted_by_release_build": false
+}

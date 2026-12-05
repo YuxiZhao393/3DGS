@@ -1,0 +1,6 @@
+{
+  "method": "COLMAP",
+  "intrinsics": "supplied_fixed",
+  "cohort": "course",
+  "note": "Retain prior matching/geometry and Waymo initial-pair selection."
+}

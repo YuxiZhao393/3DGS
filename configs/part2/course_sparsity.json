@@ -1,0 +1,10 @@
+{
+  "strides": {
+    "Waymo-405841": 10,
+    "DL3DV-2": 30,
+    "Re10k-1": 30
+  },
+  "offset": 0,
+  "sparse": "original_names[::stride]",
+  "tests": "original_names[::8] minus sparse identities"
+}

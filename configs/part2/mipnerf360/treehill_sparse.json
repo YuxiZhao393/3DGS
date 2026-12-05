@@ -1,0 +1,10 @@
+{
+  "part": "part2",
+  "cohort": "mipnerf360",
+  "dataset": "treehill",
+  "setting": "sparse",
+  "backend": "mip",
+  "split": "protocols/splits/mipnerf360/treehill.json",
+  "native_endpoint": true,
+  "extra_refinement_steps": 0
+}

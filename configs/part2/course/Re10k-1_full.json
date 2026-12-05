@@ -1,0 +1,10 @@
+{
+  "part": "part2",
+  "cohort": "course",
+  "dataset": "Re10k-1",
+  "setting": "full",
+  "backend": "course",
+  "split": "protocols/splits/course/Re10k-1.json",
+  "native_endpoint": true,
+  "extra_refinement_steps": 0
+}

@@ -1,0 +1,5 @@
+{
+  "dataset": "room",
+  "cohort": "mipnerf360",
+  "split": "protocols/splits/mipnerf360/room.json"
+}

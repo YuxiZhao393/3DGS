@@ -1,0 +1,392 @@
+[
+  {
+    "dataset": "DL3DV-2",
+    "method": "initial_sparse",
+    "path": "models/DL3DV-2/initial_sparse.ply",
+    "gaussians": 38657,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_main01/official30k/DL3DV-2/converted/model.pt",
+    "source_sha256": "27fa11af7dec9738a343ca8aed7e03b11598f8d1dcb343a38a375a74f39b1e30",
+    "sha256": "1819eb58732ffec47b84fa118a96d956e858e4b077d4b9f951397862663a09ac",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "DL3DV-2",
+    "method": "R0",
+    "path": "models/DL3DV-2/R0.ply",
+    "gaussians": 313723,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_main01/official30k/DL3DV-2/R0/model.ply",
+    "source_sha256": "8dcb968b42343969c431806cabaecda7307449d71786329106bfe06999d14960",
+    "sha256": "8dcb968b42343969c431806cabaecda7307449d71786329106bfe06999d14960",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "DL3DV-2",
+    "method": "real_only_14k",
+    "path": "models/DL3DV-2/real_only_14k.ply",
+    "gaussians": 574973,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_main01/official30k/DL3DV-2/control_R6/model.ply",
+    "source_sha256": "544c4256e688e49243e13606c637744253e427598e2fa45e616937b81e3a3a5b",
+    "sha256": "544c4256e688e49243e13606c637744253e427598e2fa45e616937b81e3a3a5b",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "DL3DV-2",
+    "method": "diffusion_14k",
+    "path": "models/DL3DV-2/diffusion_14k.ply",
+    "gaussians": 490907,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_main01/official30k/DL3DV-2/R6/model.ply",
+    "source_sha256": "0837021e7d0d0ba164dd3d0a53d61c447046c819bf9270f3960df1e31fb263d9",
+    "sha256": "0837021e7d0d0ba164dd3d0a53d61c447046c819bf9270f3960df1e31fb263d9",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "DL3DV-2",
+    "method": "brpo_aligned6_14k",
+    "path": "models/DL3DV-2/brpo_aligned6_14k.ply",
+    "gaussians": 491732,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_brpo_opt01/brpo_aligned6/DL3DV-2/R6/model.ply",
+    "source_sha256": "09a9fd94a0fb8afd5ba1c3bc6e337677975d06db51042d3290d8149529e2a3f2",
+    "sha256": "09a9fd94a0fb8afd5ba1c3bc6e337677975d06db51042d3290d8149529e2a3f2",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "Re10k-1",
+    "method": "initial_sparse",
+    "path": "models/Re10k-1/initial_sparse.ply",
+    "gaussians": 33121,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_main01/official30k/Re10k-1/converted/model.pt",
+    "source_sha256": "b96753f82e40653ded11396ab0ae7bce81590c88dc8f8697fea81a5f0beb8b62",
+    "sha256": "f6fb8d5b4b2e5abf40729e9fd6817d92b85030d8302ef16c2e7d6fbce331f49c",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "Re10k-1",
+    "method": "R0",
+    "path": "models/Re10k-1/R0.ply",
+    "gaussians": 376518,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_main01/official30k/Re10k-1/R0/model.ply",
+    "source_sha256": "2a6fa9a8491f1f3b29f9f99fcbf7f5d5b89548d156ff0a14841460a4ced8f2aa",
+    "sha256": "2a6fa9a8491f1f3b29f9f99fcbf7f5d5b89548d156ff0a14841460a4ced8f2aa",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "Re10k-1",
+    "method": "real_only_14k",
+    "path": "models/Re10k-1/real_only_14k.ply",
+    "gaussians": 488123,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_main01/official30k/Re10k-1/control_R6/model.ply",
+    "source_sha256": "dc30d227aa43d3fa0eb1e914974e2273349b4fe196b8599c60589ca55978ae40",
+    "sha256": "dc30d227aa43d3fa0eb1e914974e2273349b4fe196b8599c60589ca55978ae40",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "Re10k-1",
+    "method": "diffusion_14k",
+    "path": "models/Re10k-1/diffusion_14k.ply",
+    "gaussians": 422948,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_main01/official30k/Re10k-1/R6/model.ply",
+    "source_sha256": "3fab48166dc795054ff7699fbb2afe6d2f2a235ff93d15f46a38e1a04ce661ab",
+    "sha256": "3fab48166dc795054ff7699fbb2afe6d2f2a235ff93d15f46a38e1a04ce661ab",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "Re10k-1",
+    "method": "brpo_aligned6_14k",
+    "path": "models/Re10k-1/brpo_aligned6_14k.ply",
+    "gaussians": 427405,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_brpo_opt01/brpo_aligned6/Re10k-1/R6/model.ply",
+    "source_sha256": "2827fc129b73e6a86ddde43b38a2cc2f6da9543bd82470d64ea505c16737228e",
+    "sha256": "2827fc129b73e6a86ddde43b38a2cc2f6da9543bd82470d64ea505c16737228e",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "Waymo-405841",
+    "method": "initial_sparse",
+    "path": "models/Waymo-405841/initial_sparse.ply",
+    "gaussians": 224654,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_main01/official30k/Waymo-405841/converted/model.pt",
+    "source_sha256": "9f522d56a85ac3c470eccff7221f5d77b6660a4b6cc988ebee8202e3a3f750d5",
+    "sha256": "158f00f248c8240d504fc178068e3fcfe39daeb064e8e944dcee48e926064733",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "Waymo-405841",
+    "method": "R0",
+    "path": "models/Waymo-405841/R0.ply",
+    "gaussians": 687737,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_main01/official30k/Waymo-405841/R0/model.ply",
+    "source_sha256": "cccd9bcdea53dbad4342e189e8fddc6633dce2752fe9bdc817f3edbc1a62bcde",
+    "sha256": "cccd9bcdea53dbad4342e189e8fddc6633dce2752fe9bdc817f3edbc1a62bcde",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "Waymo-405841",
+    "method": "real_only_14k",
+    "path": "models/Waymo-405841/real_only_14k.ply",
+    "gaussians": 878344,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_main01/official30k/Waymo-405841/control_R6/model.ply",
+    "source_sha256": "4e3a1e71f03ead21acb8ad983ccb9a38af11349c050415a355b82d61f962242c",
+    "sha256": "4e3a1e71f03ead21acb8ad983ccb9a38af11349c050415a355b82d61f962242c",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "Waymo-405841",
+    "method": "diffusion_14k",
+    "path": "models/Waymo-405841/diffusion_14k.ply",
+    "gaussians": 755438,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_main01/official30k/Waymo-405841/R6/model.ply",
+    "source_sha256": "61201d9860583b765de4dd86a2b5e31a44d79c6bcc24b4b2e91f5c6b77adfde2",
+    "sha256": "61201d9860583b765de4dd86a2b5e31a44d79c6bcc24b4b2e91f5c6b77adfde2",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "Waymo-405841",
+    "method": "brpo_aligned6_14k",
+    "path": "models/Waymo-405841/brpo_aligned6_14k.ply",
+    "gaussians": 760796,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_brpo_opt01/brpo_aligned6/Waymo-405841/R6/model.ply",
+    "source_sha256": "f03f6efbf795e1b7c3fb81a6d64661d7c787cab08e0958cd64666a3a308581f4",
+    "sha256": "f03f6efbf795e1b7c3fb81a6d64661d7c787cab08e0958cd64666a3a308581f4",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "bicycle",
+    "method": "initial_sparse",
+    "path": "models/bicycle/initial_sparse.ply",
+    "gaussians": 677213,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/bicycle/converted/model.pt",
+    "source_sha256": "07bcb984ef771f5390b20d0ed475325216252c84a6fba88a13140c8f8d9cfc80",
+    "sha256": "520a21c8e176f369c98f3e3884266f42987d15d8cf3d60226594a9bbf8c52e03",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "bicycle",
+    "method": "R0",
+    "path": "models/bicycle/R0.ply",
+    "gaussians": 1084862,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/bicycle/R0/model.ply",
+    "source_sha256": "5fdc59dda35f37b1e0539e3fa1751bb544c2738119713f2b7ae3d90ad3efe85f",
+    "sha256": "5fdc59dda35f37b1e0539e3fa1751bb544c2738119713f2b7ae3d90ad3efe85f",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "bicycle",
+    "method": "real_only_14k",
+    "path": "models/bicycle/real_only_14k.ply",
+    "gaussians": 1417273,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/bicycle/control_R6/model.pt",
+    "source_sha256": "0e570e058824fb3707d3c55f7da6b9f349b0a04ea812134b1bec7432c36684f0",
+    "sha256": "664abf7dc863d7a501c288daca83b864fd942be8c280cd354ff0b73f198cff64",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "bicycle",
+    "method": "diffusion_14k",
+    "path": "models/bicycle/diffusion_14k.ply",
+    "gaussians": 1301287,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/bicycle/R6/model.ply",
+    "source_sha256": "2b898e34302e07a295eb2815b00aa9866fe2f67890dcd3f622f009b95ccd0086",
+    "sha256": "2b898e34302e07a295eb2815b00aa9866fe2f67890dcd3f622f009b95ccd0086",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "bicycle",
+    "method": "brpo_aligned6_14k",
+    "path": "models/bicycle/brpo_aligned6_14k.ply",
+    "gaussians": 1304035,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/brpo_aligned6/bicycle/R6/model.ply",
+    "source_sha256": "f6bafc65978e47703997dc0932f2b3bf12c7399e93664750c49c20540e1cecfd",
+    "sha256": "f6bafc65978e47703997dc0932f2b3bf12c7399e93664750c49c20540e1cecfd",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "bonsai",
+    "method": "initial_sparse",
+    "path": "models/bonsai/initial_sparse.ply",
+    "gaussians": 395203,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/bonsai/converted/model.pt",
+    "source_sha256": "1df18ad5c849fd39e12688104d665f8b1e469a99dca39ac499584f6d080c93e2",
+    "sha256": "ff37f1578106f928474b931df41f114bbb29bf3787a9965ee18c8ddf167ea654",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "bonsai",
+    "method": "R0",
+    "path": "models/bonsai/R0.ply",
+    "gaussians": 607486,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/bonsai/R0/model.ply",
+    "source_sha256": "c6d14534bfb05f284afb500f86c4a03512535db66ef4f4094c4b9ca8276a82ff",
+    "sha256": "c6d14534bfb05f284afb500f86c4a03512535db66ef4f4094c4b9ca8276a82ff",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "bonsai",
+    "method": "real_only_14k",
+    "path": "models/bonsai/real_only_14k.ply",
+    "gaussians": 639965,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/bonsai/control_R6/model.pt",
+    "source_sha256": "56e68cff13cf04421ee78e6a55bafd883fb22a924adc22e18a695f5e7af830a7",
+    "sha256": "6f02414b6e8e1f46ad8fd8821db9d730c93c5456393aa1bd2e7906e8a5e4350d",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "bonsai",
+    "method": "diffusion_14k",
+    "path": "models/bonsai/diffusion_14k.ply",
+    "gaussians": 611371,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/bonsai/R6/model.ply",
+    "source_sha256": "24ae5722a174da231f77da7448d8d35563893979dd40b1051207d6d627848e0c",
+    "sha256": "24ae5722a174da231f77da7448d8d35563893979dd40b1051207d6d627848e0c",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "bonsai",
+    "method": "brpo_aligned6_14k",
+    "path": "models/bonsai/brpo_aligned6_14k.ply",
+    "gaussians": 615450,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/brpo_aligned6/bonsai/R6/model.ply",
+    "source_sha256": "76c99840fcb70a75cf48d125fec816e1f37a378384bb00aa53be5fc521e19b20",
+    "sha256": "76c99840fcb70a75cf48d125fec816e1f37a378384bb00aa53be5fc521e19b20",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "counter",
+    "method": "initial_sparse",
+    "path": "models/counter/initial_sparse.ply",
+    "gaussians": 427998,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/counter/converted/model.pt",
+    "source_sha256": "7370608e6bd8bbdb2428df2fa6d408b67ace23ad5cb74a16fd0dc3209c19c728",
+    "sha256": "602bcb632d2677719fdc811d7f136f9d0b1969a86d4928fced118266e1a5974c",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "counter",
+    "method": "R0",
+    "path": "models/counter/R0.ply",
+    "gaussians": 518379,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/counter/R0/model.ply",
+    "source_sha256": "359c0ee621ed800b17820b6a6759b479294e96d0d0daf36c91d9af8de1034c37",
+    "sha256": "359c0ee621ed800b17820b6a6759b479294e96d0d0daf36c91d9af8de1034c37",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "counter",
+    "method": "real_only_14k",
+    "path": "models/counter/real_only_14k.ply",
+    "gaussians": 568613,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/counter/control_R6/model.pt",
+    "source_sha256": "c78bb2c62a2cd182beb468313b8e6f256f0f9464bd5d863349711bac0cd0ea94",
+    "sha256": "d4df54efee73cc4f30c9aa8aa5bb194dbc2435c0a0de682088fc1cdccc90e381",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "counter",
+    "method": "diffusion_14k",
+    "path": "models/counter/diffusion_14k.ply",
+    "gaussians": 545367,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/counter/R6/model.ply",
+    "source_sha256": "efc826eb8ddedda99dc1fc18e8836de6b5d7091a0000509968066df75ae98944",
+    "sha256": "efc826eb8ddedda99dc1fc18e8836de6b5d7091a0000509968066df75ae98944",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "counter",
+    "method": "brpo_aligned6_14k",
+    "path": "models/counter/brpo_aligned6_14k.ply",
+    "gaussians": 546477,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/brpo_aligned6/counter/R6/model.ply",
+    "source_sha256": "c155d2ba1970788b76aaeb70b5bae8627233adfb8a34e7f7327c7cd22aa50db0",
+    "sha256": "c155d2ba1970788b76aaeb70b5bae8627233adfb8a34e7f7327c7cd22aa50db0",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "flowers",
+    "method": "initial_sparse",
+    "path": "models/flowers/initial_sparse.ply",
+    "gaussians": 714186,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/flowers/converted/model.pt",
+    "source_sha256": "dec485f49aa82ff5e4913d27af359e9ceff6bc2debe4ffa468822200e0193ce0",
+    "sha256": "40c8590dd43dd7b4d6df0b5ea796e1060214fa79b29e39829c76378477a32fb1",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "flowers",
+    "method": "R0",
+    "path": "models/flowers/R0.ply",
+    "gaussians": 781322,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/flowers/R0/model.ply",
+    "source_sha256": "d7507c2d08de0d11a51f9aa8b213e420f3ebe5f05790d64fe8d2d468651fe813",
+    "sha256": "d7507c2d08de0d11a51f9aa8b213e420f3ebe5f05790d64fe8d2d468651fe813",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "flowers",
+    "method": "real_only_14k",
+    "path": "models/flowers/real_only_14k.ply",
+    "gaussians": 911743,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/flowers/control_R6/model.pt",
+    "source_sha256": "152dc72506ce3c7e5c473d8794f975d70384a86d8a399a3c58378fa4dae6a5ff",
+    "sha256": "958c969a21498599aeec8a6fad7d521d6f06a9c98d37432eb34c4e7fa4a64fea",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "flowers",
+    "method": "diffusion_14k",
+    "path": "models/flowers/diffusion_14k.ply",
+    "gaussians": 839820,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/flowers/R6/model.ply",
+    "source_sha256": "88cb13228c65719ed67cb785781704f4a8a9216f6e1db2fef4c24316dcb47312",
+    "sha256": "88cb13228c65719ed67cb785781704f4a8a9216f6e1db2fef4c24316dcb47312",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "flowers",
+    "method": "brpo_aligned6_14k",
+    "path": "models/flowers/brpo_aligned6_14k.ply",
+    "gaussians": 841093,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/brpo_aligned6/flowers/R6/model.ply",
+    "source_sha256": "dbffac048f33c0daffa5053a960bc3ec0f2b8a25485ea1993fff6a75d95a83b2",
+    "sha256": "dbffac048f33c0daffa5053a960bc3ec0f2b8a25485ea1993fff6a75d95a83b2",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "garden",
+    "method": "initial_sparse",
+    "path": "models/garden/initial_sparse.ply",
+    "gaussians": 933274,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/garden/converted/model.pt",
+    "source_sha256": "49fcf257d26a6335742d5b356b61ddf8e96610f5f1bf4cb900e7d277ee43bc4e",
+    "sha256": "1d84c55dfcfe0c3b0faf737710073111213aeb4c688a37d6c4aead6e10162b79",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "garden",
+    "method": "R0",
+    "path": "models/garden/R0.ply",
+    "gaussians": 1226822,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/garden/R0/model.ply",
+    "source_sha256": "78dac4826e9eb45b9bb0083ef4160a9f14f55a0c0858ba0799dd1a6d538e1059",
+    "sha256": "78dac4826e9eb45b9bb0083ef4160a9f14f55a0c0858ba0799dd1a6d538e1059",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "garden",
+    "method": "real_only_14k",
+    "path": "models/garden/real_only_14k.ply",
+    "gaussians": 1448826,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/garden/control_R6/model.pt",
+    "source_sha256": "bff347628a91e49d77fb3864e09ee3efbc69f1e66567a2a7e74ca05427537571",
+    "sha256": "dca79e44aac37a1278f76930f5c6d224fd4e8073d2019276a5ff81b609b3409e",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  },
+  {
+    "dataset": "garden",
+    "method": "diffusion_14k",
+    "path": "models/garden/diffusion_14k.ply",
+    "gaussians": 1328548,
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/garden/R6/model.ply",
+    "source_sha256": "981566b5825c4538d838d56e2dc39a2c3dd6bdd7bed049124eabbb50bd46003e",
+    "sha256": "981566b5825c4538d838d56e2dc39a2c3dd6bdd7bed049124eabbb50bd46003e",
+    "scope": "Render-only Gaussian parameters; optimizer/RNG not retained; not a resumable training checkpoint"
+  }
+]

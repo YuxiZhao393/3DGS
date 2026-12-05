@@ -1,0 +1,11 @@
+# Scientific receipts hash exact bytes; do not normalize frozen CRLF evidence.
+* -text
+*.py diff
+*.md diff
+*.sh diff
+*.json diff
+*.csv diff
+*.png binary
+*.gif binary
+*.pdf binary
+*.svg diff

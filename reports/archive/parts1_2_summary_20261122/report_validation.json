@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "report": "/hpc2hdd/home/aiaa4220_003/CV/analysis/parts1_2_summary_20261122/report.md",
+  "linked_files_verified": 17,
+  "mip_ablation_rows": 9,
+  "baseline_completed": 5,
+  "baseline_failed": 4,
+  "tau2_completed": 9,
+  "archive": "/hpc2hdd/home/aiaa4220_003/CV/exports/parts1_2_report_20261122.zip",
+  "archive_bytes": 409281
+}

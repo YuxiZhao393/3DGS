@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generative Sparse-View Reconstruction · Visual Evidence</title>
+<style>
+:root{color-scheme:light;font:16px/1.6 system-ui,sans-serif;color:#172840;background:#f5f7fa}body{max-width:1280px;margin:auto;padding:32px}h1{font-size:clamp(25px,4vw,39px);line-height:1.2}h2{margin-top:36px}a{color:#236590}p{max-width:950px}.meta{color:#667387;font-size:14px}.panel{background:white;border:1px solid #dbe2e9;border-radius:12px;padding:20px;margin:20px 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}canvas{width:100%;height:340px;background:#edf1f5;border-radius:8px;cursor:grab}select,button{font:inherit;padding:8px;border:1px solid #c8d2dc;border-radius:6px;background:white;max-width:100%}select{width:100%;margin:0 0 12px}img{max-width:100%;height:auto;display:block;margin:12px 0}.notice{padding:12px 18px;border-left:4px solid #b65b7b;background:#faf1f4}nav{display:flex;gap:18px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grid img{width:100%}figure{margin:0}figcaption{font-size:13px;color:#667387}.error{color:#a13151}@media(max-width:760px){body{padding:18px}.pair,.grid{grid-template-columns:1fr}canvas{height:300px}}
+</style></head><body>
+<nav><a href="../README.md">Project</a><a href="../reports/combined/report.md">Full report</a><a href="../docs/FIGURES.md">Figure provenance</a><a href="#clouds">3D previews</a></nav>
+<h1>From geometric initialization<br>to generative reconstruction</h1>
+<p class="meta">Three-part course research artifact · source-and-evidence release · 5 December 2026</p>
+<p>Compare current reconstructions, sparse-view failure cases and the latest six-round GeoQuery / consistency-fusion results. All images below are recorded experiment evidence; no model inference runs in this page.</p>
+<p class="notice">Agentic quality is pending. The 27B model has been downloaded and adapted, but this release includes no completed GPU quality result for it.</p>
+<div class="panel"><img src="../comparisons/overview/pipeline.png" alt="Three-part reconstruction pipeline"></div>
+<h2>Part 1 · Dense initialization</h2>
+<p>Same fixed test image and crop, at 45k iterations. Each initializer uses its own estimated test camera. These panels use current VGGT τ=2 and the updated Omega export. Diagnostic views expose difficult regions among three retained identities; they are not average-case examples. The error maps share one scale.</p>
+<label for="scene">Course scene</label><select id="scene"><option>DL3DV-2</option><option>Re10k-1</option><option selected>Waymo-405841</option></select>
+<div class="panel"><img id="p1" src="../comparisons/part1/diagnostic_Waymo-405841.png" alt="Current three-method rendering comparison"></div>
+<h2>Part 2 · Sparse coverage matters</h2>
+<p>Re10k Sparse retained 5/10 input frames as keyframes. Black missing regions and blur are visible at shared reference test viewpoints. A small ATE on the retained subset does not establish complete trajectory accuracy.</p>
+<div class="panel"><img src="../comparisons/part2/Re10k-1_coverage_failure.png" alt="Full and Sparse Re10k at shared test viewpoints" loading="lazy"></div>
+<h2>Part 3 · Six-round generative refinement</h2>
+<p>Reference, common 3k R0, matched real-only 14k, ordinary GeoQuery 14k and final BRPO-aligned 14k. The consistency module gives small gains and some per-view regressions; see the complete paired-view table.</p>
+<div class="panel"><img id="p3" src="../comparisons/part3/Waymo-405841_overview.png" alt="Latest fixed-view Part3 comparison" loading="lazy"></div>
+<div class="panel"><img id="generation" src="../comparisons/part3/Waymo-405841_generation_R6.png" alt="Generation and fusion evidence for round six" loading="lazy"></div>
+<div class="panel"><img src="../comparisons/part3/paired_view_deltas.png" alt="All paired test-view differences" loading="lazy"></div>
+<h2>Fixed-view progression</h2><p class="meta">GIFs advance optimization rounds at a fixed test view. They are not fly-throughs along new camera trajectories.</p>
+<div class="grid"><figure><img src="../videos/DL3DV-2_round_progression.gif" alt="DL3DV round progression" loading="lazy"><figcaption>DL3DV-2</figcaption></figure><figure><img src="../videos/Re10k-1_round_progression.gif" alt="Re10k round progression" loading="lazy"><figcaption>Re10k-1</figcaption></figure><figure><img src="../videos/Waymo-405841_round_progression.gif" alt="Waymo round progression" loading="lazy"><figcaption>Waymo-405841</figcaption></figure></div>
+<h2 id="clouds">Rotatable Gaussian-center previews</h2>
+<p>Drag either canvas to rotate both previews; scroll to zoom. These are sampled centers with SH DC colors, <strong>not full Gaussian splat renders</strong>. Each model is independently centered/scaled; the outer 2% radius of the display sample is hidden. This changes only the preview and does not remove any trained Gaussian.</p>
+<button id="reset">Reset view</button><span id="status" class="meta" aria-live="polite"></span>
+<div class="pair"><div class="panel"><select id="left" aria-label="Left model"></select><canvas id="lc" aria-label="Left rotatable point preview"></canvas><p id="lm" class="meta"></p></div><div class="panel"><select id="right" aria-label="Right model"></select><canvas id="rc" aria-label="Right rotatable point preview"></canvas><p id="rm" class="meta"></p></div></div>
+<p class="meta">Open through <code>python3 -m http.server 8000 --bind 127.0.0.1</code> at the repository root. All dependencies are local; no CDN script, pretrained weight or external API is used.</p>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);let yaw=.45,pitch=-.25,zoom=1,drag=null;const models=[null,null];
+$('scene').onchange=()=>{const s=$('scene').value;$('p1').src=`../comparisons/part1/diagnostic_${s}.png`;$('p3').src=`../comparisons/part3/${s}_overview.png`;$('generation').src=`../comparisons/part3/${s}_generation_R6.png`;};
+function draw(canvas,model){const ratio=window.devicePixelRatio||1;canvas.width=canvas.clientWidth*ratio;canvas.height=canvas.clientHeight*ratio;const ctx=canvas.getContext('2d');ctx.scale(ratio,ratio);const w=canvas.clientWidth,h=canvas.clientHeight;ctx.fillStyle='#edf1f5';ctx.fillRect(0,0,w,h);if(!model)return;const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),pts=[];model.points.forEach((p,i)=>{const x=cy*p[0]+sy*p[2],z=-sy*p[0]+cy*p[2],y=cp*p[1]-sp*z,depth=sp*p[1]+cp*z;pts.push([x,y,depth,i]);});pts.sort((a,b)=>a[2]-b[2]);for(const [x,y,z,i] of pts){const c=model.colors[i],scale=Math.min(w,h)*.4*zoom;ctx.fillStyle=`rgb(${c[0]},${c[1]},${c[2]})`;ctx.globalAlpha=.9;ctx.fillRect(w/2+x*scale,h/2+y*scale,2,2);}ctx.globalAlpha=1;}
+function redraw(){draw($('lc'),models[0]);draw($('rc'),models[1]);}
+for(const id of ['lc','rc']){const c=$(id);c.onpointerdown=e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId);};c.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.008;pitch+=(e.clientY-drag[1])*.008;drag=[e.clientX,e.clientY];redraw();};c.onpointerup=()=>drag=null;c.onpointercancel=()=>drag=null;c.onwheel=e=>{e.preventDefault();zoom=Math.min(5,Math.max(.3,zoom*Math.exp(-e.deltaY*.001)));redraw();};}
+$('reset').onclick=()=>{yaw=.45;pitch=-.25;zoom=1;redraw();};window.onresize=redraw;
+async function load(slot,path){const target=slot?'rm':'lm';models[slot]=null;redraw();const response=await fetch('../../'+path);if(!response.ok)throw Error('Missing preview '+path);const model=await response.json();models[slot]=model;$(target).textContent=`${model.total_gaussians.toLocaleString()} Gaussians in full model; ${model.displayed_points.toLocaleString()} displayed centers. Independent display normalization.`;redraw();}
+async function init(){try{const response=await fetch('../pointclouds/index.json');if(!response.ok)throw Error('Missing preview index');const index=await response.json();for(const id of ['left','right'])for(const item of index){const option=document.createElement('option');option.textContent=item.label;option.value=item.path;$(id).appendChild(option);} $('right').selectedIndex=1;$('left').onchange=()=>load(0,$('left').value).catch(fail);$('right').onchange=()=>load(1,$('right').value).catch(fail);await Promise.all([load(0,$('left').value),load(1,$('right').value)]);$('status').textContent=' Local previews loaded.';}catch(e){fail(e);}}
+function fail(e){$('status').textContent=' '+e.message+' — serve the repository root over local HTTP.';$('status').className='error';}
+init();
+</script></body></html>

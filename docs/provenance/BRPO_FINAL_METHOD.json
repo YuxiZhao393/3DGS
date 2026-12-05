@@ -1,0 +1,91 @@
+{
+  "decision_at": "2026-12-03T07:47:39.693443+00:00",
+  "decision": "User-designated final BRPO method",
+  "variant": "brpo_aligned6",
+  "label": "server2_brpo_opt01",
+  "snapshot": "/home/user/part3_upload/part3_workspace_20261202/snapshots/brpo_optimization_20261203_v1",
+  "snapshot_manifest_sha256": "47f6451ed7486d185e5b9b92f6995f7e094fea16e969e9fb36747c1c76eacc25",
+  "rounds": 6,
+  "endpoint_step": 14000,
+  "exact_R0_reused": true,
+  "method": {
+    "generator": "dual-reference GeoQuery",
+    "verification": "branch-specific full-frame MASt3R with independent DA3 geometry",
+    "alignment": "bounded smooth 2D warp, 8x8 grid, max 3 px at 256, reference-only geometric/photometric validation",
+    "fusion": "primary-preserving, secondary maximum coefficient 0.25",
+    "reconstruction_loss": "standard whole-image L1/SSIM",
+    "confidence_usage": "alignment/fusion evidence only; no confidence-weighted reconstruction loss",
+    "dedicated_BRPO_UNet": false,
+    "alpha_loss_mask": false,
+    "test_RGB_used_for_training": false
+  },
+  "comparison_scope": "Same R0, cameras and 6-round 14k budget versus single-reference GeoQuery; not full official BRPO reproduction",
+  "results": [
+    {
+      "variant": "brpo_aligned6",
+      "dataset": "DL3DV-2",
+      "step": 14000,
+      "PSNR": 20.77567089928521,
+      "SSIM": 0.6772294458415773,
+      "LPIPS": 0.27585891468657386,
+      "PSNR_threshold": 20.728497717115616,
+      "PSNR_delta_to_threshold": 0.047173182169593986,
+      "PSNR_delta_to_same_machine": 0.05357864167955029,
+      "SSIM_delta_to_same_machine": 0.002680763602256775,
+      "LPIPS_delta_to_same_machine": -0.00044697233372265055,
+      "passed": true
+    },
+    {
+      "variant": "brpo_aligned6",
+      "dataset": "Re10k-1",
+      "step": 14000,
+      "PSNR": 13.84391188621521,
+      "SSIM": 0.4352410603314638,
+      "LPIPS": 0.3454158157110214,
+      "PSNR_threshold": 13.763081938028336,
+      "PSNR_delta_to_threshold": 0.08082994818687439,
+      "PSNR_delta_to_same_machine": 0.08245837688446045,
+      "SSIM_delta_to_same_machine": 0.00621319655328989,
+      "LPIPS_delta_to_same_machine": 0.0038822824135422707,
+      "passed": true
+    },
+    {
+      "variant": "brpo_aligned6",
+      "dataset": "Waymo-405841",
+      "step": 14000,
+      "PSNR": 16.612059926986696,
+      "SSIM": 0.6109020709991455,
+      "LPIPS": 0.5228958144783974,
+      "PSNR_threshold": 16.5855411529541,
+      "PSNR_delta_to_threshold": 0.026518774032595616,
+      "PSNR_delta_to_same_machine": 0.026518774032595616,
+      "SSIM_delta_to_same_machine": 0.004027965664863631,
+      "LPIPS_delta_to_same_machine": 0.0013295426964760049,
+      "passed": true
+    }
+  ],
+  "limitation": "Single-seed small PSNR gains; LPIPS worsens on Re10k-1 and Waymo-405841",
+  "artifacts": {
+    "DL3DV-2": {
+      "run": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_brpo_opt01/brpo_aligned6/DL3DV-2",
+      "config": "/home/user/part3_upload/part3_workspace_20261202/configs/part3/exploratory/brpo_refined_v1/brpo_aligned6/DL3DV-2.json",
+      "config_sha256": "5a3e8f5eb93082a2bafeab87b71785aa02249e2216d7ef398d8cad945c80f9be",
+      "final_checkpoint_sha256": "0a8c18ef437bed32b4520d607106e42edfb6180de988feee8cec1794f9465881",
+      "metrics_sha256": "edbcd94095350d125beed1355505ad5e0a4e3cb9fc858ed51b13b174e55f1424"
+    },
+    "Re10k-1": {
+      "run": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_brpo_opt01/brpo_aligned6/Re10k-1",
+      "config": "/home/user/part3_upload/part3_workspace_20261202/configs/part3/exploratory/brpo_refined_v1/brpo_aligned6/Re10k-1.json",
+      "config_sha256": "3da4f92b5359b820aa8a36ed2030a106f2ceaf599cb3d3acf229979f993ba0e7",
+      "final_checkpoint_sha256": "9d0cf1b998ca4cdd1998b7d553ba9f8650202ff31fc1c06cd829548a87efd548",
+      "metrics_sha256": "6df280fc2da47ebb55056036f16824472b89c0eae1987e0f6cc75f5c2d7e8c37"
+    },
+    "Waymo-405841": {
+      "run": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_brpo_opt01/brpo_aligned6/Waymo-405841",
+      "config": "/home/user/part3_upload/part3_workspace_20261202/configs/part3/exploratory/brpo_refined_v1/brpo_aligned6/Waymo-405841.json",
+      "config_sha256": "917d95173eb80c8e1731d3aefdc7affdc8e3655dc342b6e9d2cb56d0ca48cb5f",
+      "final_checkpoint_sha256": "ee010cf963cf97e90de9145502782ac6734ab6dcdc593e8e0d249c1759149732",
+      "metrics_sha256": "979ad0094def24511d7bb841de177234ffe60fd27adb08160c5ac2e80a9a2148"
+    }
+  }
+}

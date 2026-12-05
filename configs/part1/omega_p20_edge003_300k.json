@@ -1,0 +1,11 @@
+{
+  "method": "Omega",
+  "branch": "depth",
+  "preprocessing": "balanced416",
+  "confidence_percentile": 20.0,
+  "depth_edge_filter": true,
+  "depth_edge_rtol": 0.03,
+  "point_cap": 300000,
+  "point_sampling": "official_deterministic_linspace",
+  "post_BA": false
+}

@@ -1,0 +1,17 @@
+{
+  "mip_vggt_threshold_5_to_2.csv": "0f01962cd609344387845fe402b34c08ec3fe519d756d02f19bc197940e149f1",
+  "part1_threshold_and_export_comparisons.csv": "d2a6ef2bdb546ad63b387a0119f142f5572fa2e68692d2e1f0a1a23edaaad70a",
+  "part1_course_convergence.csv": "e054945e1f3eec8646917bea3ca094ac342c66124df91985eea78c27aa0015f8",
+  "report_validation.json": "339e1a6856bf525e2a5384e320b1d45e7d2dced50c63e353435937ce28498614",
+  "part1_unknown_K_control.csv": "40924185336cbbc7083002a4f7b0dabcbadcdd99c1a762582681397767ebdadb",
+  "part1_latest_36.csv": "0c8266cfcdbb06d250c0c74be54f65260adadd49743d50f6b662bdead0e25364",
+  "part1_course_convergence.png": "90d67701b7554997cca961a311d626d829c0f7d785dfb60403a15304f30cde31",
+  "part1_latest_PSNR.png": "2ad7267aee91f2864cab6c1d9744e302029d2f4d2604a321c8b2c7e87ee2830a",
+  "part2_latest_PSNR.png": "a0b6e007fc088a4f0fe792fcd2aeac48453d7332b4f9976a7c917bde1a5ff86f",
+  "configuration_and_provenance.json": "d7e0529732089f6d87f9753b1f5239db179e8a1164a8b307addff6d54e278316",
+  "write_report.py": "ad2606677a2460174bc6e93b35a0a8ed8e2793ee10005d4c3847389c0ed60397",
+  "part2_latest_24.csv": "9a1a541f919f2e63c55a9025e4a6c5e75b639fae50e0c35a6a57bc1fa91cf2ce",
+  "report.md": "95168a4e075c65d60e4929f4441807411eac94390fda0da55819c57a2ad89fac",
+  "history/package_before_best_bold.zip": "a31112c566f78a55e02da41333a93dcdfecc1477298936f8b997714caca08957",
+  "history/report_before_best_bold.md": "6c27f142fef5887aa3d4d2651d3d376939ad5875bf20b976506a151a7c40f8ef"
+}

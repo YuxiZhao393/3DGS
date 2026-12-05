@@ -1,0 +1,10 @@
+# Evaluation and split identities
+
+`configs/datasets/` points here; filename lists are evidence, not a request to resample whenever camera registration changes.
+
+- **Part1:** all dense input RGB enters initialization, including test identities. Test RGB is excluded from Gaussian image-loss supervision. The fixed original-order `[::8]` test identities must not be recomputed from a reduced registered-camera list. Course endpoints are 45k; Mip endpoints 30k. Native-camera scores and Mip common-reference scores remain separate.
+- **Part2:** Full and Sparse reconstruct independently using native i3dgs keyframe selection and optimization, no COLMAP-provided input poses, auxiliary localization or custom final 20k refinement. Course sparse sampling follows Section 6: Waymo `[::10]`, DL3DV/Re10k `[::30]`. Mip extension uses 16 non-test inputs. Full native bootstrap may see held-out RGB; only non-test keyframes supervise Gaussian appearance.
+- **Pose error:** report proper global Sim(3)-aligned ATE RMSE with matched filenames, units and retained-camera count. Rendering alignment uses registered non-test cameras. Full/Sparse native ATE can be computed on different retained subsets; it alone does not prove which complete trajectory is better. Only Waymo course references have metric units here; Mip references are released SfM estimates.
+- **Part3:** start from the sparse model, freeze real inputs and R0 across branches, use the known-target-camera GeoQuery planning protocol without test RGB. Compare each round with the real-only matched-step control. Six-round main endpoint is 14k; the 30k/14-round duration study is separate. Ordinary and consistency-aware fusion are separate experiments; Agentic remains pending until independently evaluated.
+
+`part3_inputs/` holds imported prepared-input metadata, not full input images or optimizer state. The full scientific discussion is in [the combined report](../reports/combined/report.md). The original protected historical report is retained unchanged under `reports/archive/`.

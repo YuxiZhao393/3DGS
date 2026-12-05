@@ -1,0 +1,195 @@
+{
+  "dataset": "bicycle",
+  "sparse_names": [
+    "_DSC8680.JPG",
+    "_DSC8692.JPG",
+    "_DSC8705.JPG",
+    "_DSC8718.JPG",
+    "_DSC8731.JPG",
+    "_DSC8745.JPG",
+    "_DSC8757.JPG",
+    "_DSC8770.JPG",
+    "_DSC8783.JPG",
+    "_DSC8796.JPG",
+    "_DSC8809.JPG",
+    "_DSC8821.JPG",
+    "_DSC8834.JPG",
+    "_DSC8847.JPG",
+    "_DSC8860.JPG",
+    "_DSC8873.JPG"
+  ],
+  "test_names": [
+    "_DSC8679.JPG",
+    "_DSC8687.JPG",
+    "_DSC8695.JPG",
+    "_DSC8703.JPG",
+    "_DSC8711.JPG",
+    "_DSC8719.JPG",
+    "_DSC8727.JPG",
+    "_DSC8735.JPG",
+    "_DSC8744.JPG",
+    "_DSC8752.JPG",
+    "_DSC8760.JPG",
+    "_DSC8768.JPG",
+    "_DSC8776.JPG",
+    "_DSC8784.JPG",
+    "_DSC8792.JPG",
+    "_DSC8800.JPG",
+    "_DSC8808.JPG",
+    "_DSC8816.JPG",
+    "_DSC8824.JPG",
+    "_DSC8832.JPG",
+    "_DSC8840.JPG",
+    "_DSC8848.JPG",
+    "_DSC8856.JPG",
+    "_DSC8864.JPG",
+    "_DSC8872.JPG"
+  ],
+  "K": [
+    [
+      1162.8465213241284,
+      0,
+      618.0
+    ],
+    [
+      0,
+      1157.5291863156094,
+      410.49999999999994
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "width": 1237,
+  "height": 822,
+  "hashes": {
+    "_DSC8703.JPG": {
+      "prepared_sha256": "3023ea631843bca7dec6a2d1cb4e8771be8f3ceddc9663d5249ff4f7fb9708ad"
+    },
+    "_DSC8692.JPG": {
+      "prepared_sha256": "c6867296a98fa0e86ba4d91f47fd998fad1a9ec03d171a20f8f2a9dac1915c15"
+    },
+    "_DSC8832.JPG": {
+      "prepared_sha256": "7b4352ecc7e15436707cab6fe32e6d6a74bfda8ae9aa169f18867d2b22998ad6"
+    },
+    "_DSC8834.JPG": {
+      "prepared_sha256": "da261e80b9e6f84d09f50afd538128265e74361c8b52e2a9bb7c129803cadd61"
+    },
+    "_DSC8796.JPG": {
+      "prepared_sha256": "b6a667df363b42b67b247cde9b9f78e4bd12b3413d38bfae1ebe1a5b5b71554e"
+    },
+    "_DSC8719.JPG": {
+      "prepared_sha256": "64f762e1f81aa201bfd4f923ae9234e483e36ae863a2e5626841ad670bbd8a4f"
+    },
+    "_DSC8821.JPG": {
+      "prepared_sha256": "79c9814db47f7be75d26c48adfcb01b1c1fc7a9d968428bc0761a5362998c07c"
+    },
+    "_DSC8784.JPG": {
+      "prepared_sha256": "a086456532aa3e52850db1ac6c907ff32e9c804c6596965ea2bc02c19b8f4030"
+    },
+    "_DSC8800.JPG": {
+      "prepared_sha256": "3405f9054be7d8bd2e719368cf330af80db05f941420b0f01e051c49d4cc7af0"
+    },
+    "_DSC8856.JPG": {
+      "prepared_sha256": "4e6e09fcfcc7927a527d659f1d8a4416899148dc79fd8d60551ed32a4b6c623e"
+    },
+    "_DSC8744.JPG": {
+      "prepared_sha256": "2fcd86148e16e4eb10df1db2a611171285ddeae6c2d26f341c2e6c2c0449ad69"
+    },
+    "_DSC8680.JPG": {
+      "prepared_sha256": "ac9f2126f74416c9b994864e4f03f070de0de560979789b504693ff78b02cf7d"
+    },
+    "_DSC8792.JPG": {
+      "prepared_sha256": "3dbc2058892dac0fbd100bca610ff48da274561fe15273837591f1e6df544350"
+    },
+    "_DSC8760.JPG": {
+      "prepared_sha256": "8538ffcebe35b1d9e9aa2c9800061b87437df1228686be3ced36ab3f3bd39a2c"
+    },
+    "_DSC8770.JPG": {
+      "prepared_sha256": "abbbaf53a8934713912b6da01f2c352a70d4a576aff025b24b93088198e8a7ac"
+    },
+    "_DSC8860.JPG": {
+      "prepared_sha256": "d903831d3225477ab297479aea6a5b0c38ed52d32124349aa8c452e5aaa4650b"
+    },
+    "_DSC8848.JPG": {
+      "prepared_sha256": "512ecc8d73bf7707dd7dba381baa945563d85f4663a06de592dc87b6b3962d4b"
+    },
+    "_DSC8808.JPG": {
+      "prepared_sha256": "de5dd5fca3f54adf375e6305bc94c26e931555b5949327cce1bf43d25e13bf65"
+    },
+    "_DSC8757.JPG": {
+      "prepared_sha256": "f1e0589eedb96ad59c493217c32ec6c01a052ae1f48dc767bf148318b1e6746b"
+    },
+    "_DSC8735.JPG": {
+      "prepared_sha256": "b9ff86ade8db906c299bb0024ddbe45406b63fb60ffd01215e2ad6e9357fc7bd"
+    },
+    "_DSC8705.JPG": {
+      "prepared_sha256": "faca0652f3e36840e473a387f798b5704dee6f200993f84b6aaa17b2ed2748b5"
+    },
+    "_DSC8776.JPG": {
+      "prepared_sha256": "68253328fe0ba78ab1d31e42c6da714637ba52a606b0d73bf05aa87e9c6b7efa"
+    },
+    "_DSC8824.JPG": {
+      "prepared_sha256": "6c09c7209980a34cc56d45ce5c78e0d6fb72e7316b83300066bc2b41315864c7"
+    },
+    "_DSC8864.JPG": {
+      "prepared_sha256": "673981df83388255ced04f3cfb07587580f830ea30b9b93efdb479f2e57185b2"
+    },
+    "_DSC8809.JPG": {
+      "prepared_sha256": "57b1a7875fce9e78233c7ee7fe1cabf5078a4616e87c44d8372c3e045e168970"
+    },
+    "_DSC8872.JPG": {
+      "prepared_sha256": "784e90b3bd9c3c23bb8a217287014a264db675aac29848dcc9e8e7f2a356274b"
+    },
+    "_DSC8873.JPG": {
+      "prepared_sha256": "650f0ade930df2ba61ee459a587d360d16e06b6232295ca7947c9cc224b577b9"
+    },
+    "_DSC8727.JPG": {
+      "prepared_sha256": "81a577a2d3c66dcbdfac492cee1cc157fcbeb47d95f60e0b0c55dcd10452d3fc"
+    },
+    "_DSC8840.JPG": {
+      "prepared_sha256": "14eef4d0f979065749d13189e7109dc4a1c3bb68bb01b534b55e16c678f83b85"
+    },
+    "_DSC8745.JPG": {
+      "prepared_sha256": "93826e17d374c5178bf7acc70a0cbb6eee7ffe5f5c3a5d9ced576c778c712587"
+    },
+    "_DSC8731.JPG": {
+      "prepared_sha256": "42474df1a7e4cc4e075593999a99c07c3e03ec90a6a253b64c3b0477bde54ea3"
+    },
+    "_DSC8711.JPG": {
+      "prepared_sha256": "3d2a822ba4eaf9cf07a8a078e7b13175dcb682aebc8274d3c86a7009c5b790ef"
+    },
+    "_DSC8718.JPG": {
+      "prepared_sha256": "ed0e293658229e1437241f70590d0245f4f3d1b818a4d04936628cf864c23ff9"
+    },
+    "_DSC8752.JPG": {
+      "prepared_sha256": "4caf9b53bc02a8cbd5ec1a622746f1df28da505b46f68cb02a676363920122bf"
+    },
+    "_DSC8783.JPG": {
+      "prepared_sha256": "7cb36172f5b8cf031ac32395663b869a61ccd77c9be3b9336bf14bf97f1cfec8"
+    },
+    "_DSC8687.JPG": {
+      "prepared_sha256": "9de15f6d88b38b18c15d626ecc3dfecb5c20b4a89bf096d6ab620943678d1447"
+    },
+    "_DSC8695.JPG": {
+      "prepared_sha256": "df84f030a504c19b72363466b07fa0e8e85701d19d2aa6d7323c643f80b0932c"
+    },
+    "_DSC8816.JPG": {
+      "prepared_sha256": "98632b939e77fcd409e0b5831d2f024145a09f312d4e78e1334ae599b1648b11"
+    },
+    "_DSC8847.JPG": {
+      "prepared_sha256": "a7f22c7c7233943adcc002985a915492d9bd68d894dc1303f27e97041eaa5911"
+    },
+    "_DSC8679.JPG": {
+      "prepared_sha256": "94e5c3edf30fc1f4612249c0c9ab3f65646b66b1f7307b565510ca7f42bb524f"
+    },
+    "_DSC8768.JPG": {
+      "prepared_sha256": "db96379e34b1420e367465e4d15b865f75e69e3465ff866033b280b8f6480bf4"
+    }
+  },
+  "protocol": "new server rerun: 16 uniformly spaced non-test images; fixed sorted[::8] evaluation",
+  "training_poses_or_intrinsics_provided": false,
+  "reference_intrinsics_convention": "COLMAP pixel centers converted to integer centers after image scaling"
+}

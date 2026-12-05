@@ -1,0 +1,126 @@
+{
+  "cutoff": "2026-12-04T16:21:08.938180+08:00",
+  "sources": [
+    {
+      "dataset": "DL3DV-2",
+      "arm": "diffusion",
+      "run": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_main01/official30k/DL3DV-2",
+      "metrics_sha256": "7617f0ac8f930a1c0cf9b79b930fcd872950831a2a314344468bd947bcada6fc",
+      "R0_sha256": "5f8a6aef12f50b10949c5fb28d8ca4936ebdf47d42c44550fff75d11ee405c78",
+      "evidence": "evidence/DL3DV-2/diffusion"
+    },
+    {
+      "dataset": "DL3DV-2",
+      "arm": "brpo_aligned6",
+      "run": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_brpo_opt01/brpo_aligned6/DL3DV-2",
+      "metrics_sha256": "5010f42ce815025e9a83de0b7d5571302126f6fe9a1ee84fa835a68034a686b4",
+      "R0_sha256": "5f8a6aef12f50b10949c5fb28d8ca4936ebdf47d42c44550fff75d11ee405c78",
+      "evidence": "evidence/DL3DV-2/brpo_aligned6"
+    },
+    {
+      "dataset": "Re10k-1",
+      "arm": "diffusion",
+      "run": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_main01/official30k/Re10k-1",
+      "metrics_sha256": "e2e5e3e46db6ea473959345467a467cc85f85b225aaf73378dc758b8f74f8949",
+      "R0_sha256": "1c87f2d8f3209f073e6cbbbb2950b91f38757c21bdf662f997d92c93baf0defe",
+      "evidence": "evidence/Re10k-1/diffusion"
+    },
+    {
+      "dataset": "Re10k-1",
+      "arm": "brpo_aligned6",
+      "run": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_brpo_opt01/brpo_aligned6/Re10k-1",
+      "metrics_sha256": "4e98358178c1edaf899de52d7e0a6a1e1ec5b8a4fa0bdd4c058aef6eafc20751",
+      "R0_sha256": "1c87f2d8f3209f073e6cbbbb2950b91f38757c21bdf662f997d92c93baf0defe",
+      "evidence": "evidence/Re10k-1/brpo_aligned6"
+    },
+    {
+      "dataset": "Waymo-405841",
+      "arm": "diffusion",
+      "run": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_main01/official30k/Waymo-405841",
+      "metrics_sha256": "386c12f2a3f7047638476661b700020bd03e68ff386cbc7690e3775998be2b29",
+      "R0_sha256": "532c536a0f3a93b6fe74691d6cecb2ded30e1827a354eb8638905b5377985475",
+      "evidence": "evidence/Waymo-405841/diffusion"
+    },
+    {
+      "dataset": "Waymo-405841",
+      "arm": "brpo_aligned6",
+      "run": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_brpo_opt01/brpo_aligned6/Waymo-405841",
+      "metrics_sha256": "f52f1fb28bb79cf2ed6909e51af9a5a33fafb0d3c5367e16a4cafdebe5aeb360",
+      "R0_sha256": "532c536a0f3a93b6fe74691d6cecb2ded30e1827a354eb8638905b5377985475",
+      "evidence": "evidence/Waymo-405841/brpo_aligned6"
+    },
+    {
+      "dataset": "bicycle",
+      "arm": "diffusion",
+      "run": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/bicycle",
+      "metrics_sha256": "eede67e67ba0331cdd0831caba452e562248cbd00d128151109edea15d547b90",
+      "R0_sha256": "8faad395dae8798b9a00244d1db7b9cc8cb65e2ceaaa90102f2263e47abf826c",
+      "evidence": "evidence/bicycle/diffusion"
+    },
+    {
+      "dataset": "bicycle",
+      "arm": "brpo_aligned6",
+      "run": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/brpo_aligned6/bicycle",
+      "metrics_sha256": "7fef8fe69a55c6f28b0ca6d020462cb3c13032099e4d00d64accf0ecef3d5c00",
+      "R0_sha256": "8faad395dae8798b9a00244d1db7b9cc8cb65e2ceaaa90102f2263e47abf826c",
+      "evidence": "evidence/bicycle/brpo_aligned6"
+    },
+    {
+      "dataset": "bonsai",
+      "arm": "diffusion",
+      "run": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/bonsai",
+      "metrics_sha256": "e244c0955a654f9d6e7894af2eea25941d7f27587fa3ed583f6d188c4cdd1e95",
+      "R0_sha256": "f445e4c0dd51c6166660e3a9876d43c1789348e7c2536b600039935729fe1c9f",
+      "evidence": "evidence/bonsai/diffusion"
+    },
+    {
+      "dataset": "bonsai",
+      "arm": "brpo_aligned6",
+      "run": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/brpo_aligned6/bonsai",
+      "metrics_sha256": "6234219517a6af15c57a4e87723b8b306e5b06eec0089c01d8c8cc71f4634e6f",
+      "R0_sha256": "f445e4c0dd51c6166660e3a9876d43c1789348e7c2536b600039935729fe1c9f",
+      "evidence": "evidence/bonsai/brpo_aligned6"
+    },
+    {
+      "dataset": "counter",
+      "arm": "diffusion",
+      "run": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/counter",
+      "metrics_sha256": "e8d112d6da74e5a5a568d3995abfc0f990f7c673dd5b0d67378b810f09ca23f9",
+      "R0_sha256": "b8c1752c870b89755e6b873c384ad63d3cacdb7c9ba9ecd6c30501f85cf0b9cf",
+      "evidence": "evidence/counter/diffusion"
+    },
+    {
+      "dataset": "counter",
+      "arm": "brpo_aligned6",
+      "run": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/brpo_aligned6/counter",
+      "metrics_sha256": "42d6a3f4819e58ff8f1e1778254b611832ea9d39ad8c85ba038f90ad5a136f2d",
+      "R0_sha256": "b8c1752c870b89755e6b873c384ad63d3cacdb7c9ba9ecd6c30501f85cf0b9cf",
+      "evidence": "evidence/counter/brpo_aligned6"
+    },
+    {
+      "dataset": "flowers",
+      "arm": "diffusion",
+      "run": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/flowers",
+      "metrics_sha256": "c33bd8774419fd29af049be4b859f4fde524f7db4f1145533b99efd103dbbe47",
+      "R0_sha256": "3e953e9a4f7f08f1e56c572608dd4409b312734108ca47572496f11188351261",
+      "evidence": "evidence/flowers/diffusion"
+    },
+    {
+      "dataset": "flowers",
+      "arm": "brpo_aligned6",
+      "run": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/brpo_aligned6/flowers",
+      "metrics_sha256": "b1766c1a3fd0d6bd5261abce12d5d91fb6d09bab73e35dbf3ecd84def4505f86",
+      "R0_sha256": "3e953e9a4f7f08f1e56c572608dd4409b312734108ca47572496f11188351261",
+      "evidence": "evidence/flowers/brpo_aligned6"
+    },
+    {
+      "dataset": "garden",
+      "arm": "diffusion",
+      "run": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/garden",
+      "metrics_sha256": "efe5298da9d96265d497b46480b81e80e801b5ddeef3760b73789c71ce2241df",
+      "R0_sha256": "34f895b11b99137959eb6a280af6ebe7972d80d1923a42e586ff80e78fde06fb",
+      "evidence": "evidence/garden/diffusion"
+    }
+  ],
+  "scope": "BRPO is only final brpo_aligned6. No obsolete BRPO results or past Agentic metrics."
+}

@@ -1,0 +1,51 @@
+{
+  "changed_at": "2026-11-27T11:10:09.574142+08:00",
+  "job_id": 14117521,
+  "old": {
+    "array_task_throttle": 2,
+    "time_limit": "12:00:00"
+  },
+  "new": {
+    "array_task_throttle": 4,
+    "time_limit": "02:00:00"
+  },
+  "case_indices_remaining": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "existing_submission_preserved": true,
+  "experiment_configuration_changed": false,
+  "observed_completed_case_minutes": {
+    "mean": 32.77,
+    "max": 45.83
+  },
+  "purpose": "Allow four parallel GPUs and shorter backfill windows without cancelling aged queued tasks",
+  "slurm_pending_records": [
+    {
+      "JobId": "14117521",
+      "ArrayTaskId": "16-35%4",
+      "ArrayTaskThrottle": "4",
+      "TimeLimit": "02:00:00",
+      "SubmitTime": "2026-11-25T12:34:30",
+      "JobState": "PENDING"
+    }
+  ]
+}

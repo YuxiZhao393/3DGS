@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-05",
+  "intent": "Independent public research repository; original complete delivery and experiments preserved",
+  "active_entrypoints": {
+    "part1": "scripts/part1/run.py",
+    "part2": "scripts/part2/run.py",
+    "part3": "scripts/part3/run.py"
+  },
+  "changes": [
+    "Move actual Part1/Part2 drivers under src",
+    "One third_party source base and patches per experiment backend",
+    "Explicit per-server paths file and per-run input/environment bindings",
+    "Group lightweight metric evidence under results/tables",
+    "Retain fixed split identities under protocols/splits",
+    "Keep per-scene Mip tables and Pending quality entries",
+    "Relocate paper/demo paths and preserve protected report bytes"
+  ],
+  "gpu_experiments_submitted": false,
+  "gpu_revalidated_after_reorganization": false,
+  "full_data_weights_models_included": false
+}

@@ -1,0 +1,7 @@
+{
+  "method": "COLMAP",
+  "intrinsics": "estimated_shared_PINHOLE",
+  "cohort": "mipnerf360",
+  "matching": "exhaustive",
+  "mapper": "native_defaults"
+}

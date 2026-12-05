@@ -1,0 +1,13 @@
+{
+  "cohort": "mipnerf360",
+  "iterations": 30000,
+  "seed": 0,
+  "sh_degree": 3,
+  "lambda_dssim": 0.2,
+  "densify_until_iter": 15000,
+  "position_lr_max_steps": 30000,
+  "cameras_fixed": true,
+  "test_identity": "original filename order [::8]",
+  "final_checkpoint": "fixed final iteration, not test-selected",
+  "metric_protocol": "float RGB native and common reference"
+}

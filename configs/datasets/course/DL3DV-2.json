@@ -1,0 +1,5 @@
+{
+  "dataset": "DL3DV-2",
+  "cohort": "course",
+  "split": "protocols/splits/course/DL3DV-2.json"
+}

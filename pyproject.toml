@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "generative-sparse-view-reconstruction"
+version = "0.2.0"
+description = "Dense initialization, native unposed sparse reconstruction, and generative refinement"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["reconstruction*"]
+namespaces = false

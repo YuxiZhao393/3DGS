@@ -1,0 +1,242 @@
+[
+  {
+    "dataset": "DL3DV-2",
+    "arm": "diffusion",
+    "status": "completed",
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_main01/official30k/DL3DV-2"
+  },
+  {
+    "dataset": "DL3DV-2",
+    "arm": "brpo_aligned6",
+    "status": "completed",
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_brpo_opt01/brpo_aligned6/DL3DV-2"
+  },
+  {
+    "dataset": "Re10k-1",
+    "arm": "diffusion",
+    "status": "completed",
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_main01/official30k/Re10k-1"
+  },
+  {
+    "dataset": "Re10k-1",
+    "arm": "brpo_aligned6",
+    "status": "completed",
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_brpo_opt01/brpo_aligned6/Re10k-1"
+  },
+  {
+    "dataset": "Waymo-405841",
+    "arm": "diffusion",
+    "status": "completed",
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_main01/official30k/Waymo-405841"
+  },
+  {
+    "dataset": "Waymo-405841",
+    "arm": "brpo_aligned6",
+    "status": "completed",
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_brpo_opt01/brpo_aligned6/Waymo-405841"
+  },
+  {
+    "dataset": "bicycle",
+    "arm": "diffusion",
+    "status": "completed",
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/bicycle"
+  },
+  {
+    "dataset": "bicycle",
+    "arm": "brpo_aligned6",
+    "status": "completed",
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/brpo_aligned6/bicycle"
+  },
+  {
+    "dataset": "bonsai",
+    "arm": "diffusion",
+    "status": "completed",
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/bonsai"
+  },
+  {
+    "dataset": "bonsai",
+    "arm": "brpo_aligned6",
+    "status": "completed",
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/brpo_aligned6/bonsai"
+  },
+  {
+    "dataset": "counter",
+    "arm": "diffusion",
+    "status": "completed",
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/counter"
+  },
+  {
+    "dataset": "counter",
+    "arm": "brpo_aligned6",
+    "status": "completed",
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/brpo_aligned6/counter"
+  },
+  {
+    "dataset": "flowers",
+    "arm": "diffusion",
+    "status": "completed",
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/flowers"
+  },
+  {
+    "dataset": "flowers",
+    "arm": "brpo_aligned6",
+    "status": "completed",
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/brpo_aligned6/flowers"
+  },
+  {
+    "dataset": "garden",
+    "arm": "diffusion",
+    "status": "completed",
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/garden"
+  },
+  {
+    "dataset": "garden",
+    "arm": "brpo_aligned6",
+    "status": "pending",
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/brpo_aligned6/garden"
+  },
+  {
+    "dataset": "kitchen",
+    "arm": "diffusion",
+    "status": "pending",
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/kitchen"
+  },
+  {
+    "dataset": "kitchen",
+    "arm": "brpo_aligned6",
+    "status": "pending",
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/brpo_aligned6/kitchen"
+  },
+  {
+    "dataset": "room",
+    "arm": "diffusion",
+    "status": "pending",
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/room"
+  },
+  {
+    "dataset": "room",
+    "arm": "brpo_aligned6",
+    "status": "pending",
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/brpo_aligned6/room"
+  },
+  {
+    "dataset": "stump",
+    "arm": "diffusion",
+    "status": "pending",
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/stump"
+  },
+  {
+    "dataset": "stump",
+    "arm": "brpo_aligned6",
+    "status": "pending",
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/brpo_aligned6/stump"
+  },
+  {
+    "dataset": "treehill",
+    "arm": "diffusion",
+    "status": "pending",
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/official6/treehill"
+  },
+  {
+    "dataset": "treehill",
+    "arm": "brpo_aligned6",
+    "status": "pending",
+    "source": "/home/user/part3_upload/part3_workspace_20261202/results/part3/portable/server2_mip602/brpo_aligned6/treehill"
+  },
+  {
+    "dataset": "DL3DV-2",
+    "arm": "agentic",
+    "status": "pending",
+    "PSNR": null,
+    "SSIM": null,
+    "LPIPS": null
+  },
+  {
+    "dataset": "Re10k-1",
+    "arm": "agentic",
+    "status": "pending",
+    "PSNR": null,
+    "SSIM": null,
+    "LPIPS": null
+  },
+  {
+    "dataset": "Waymo-405841",
+    "arm": "agentic",
+    "status": "pending",
+    "PSNR": null,
+    "SSIM": null,
+    "LPIPS": null
+  },
+  {
+    "dataset": "bicycle",
+    "arm": "agentic",
+    "status": "pending",
+    "PSNR": null,
+    "SSIM": null,
+    "LPIPS": null
+  },
+  {
+    "dataset": "bonsai",
+    "arm": "agentic",
+    "status": "pending",
+    "PSNR": null,
+    "SSIM": null,
+    "LPIPS": null
+  },
+  {
+    "dataset": "counter",
+    "arm": "agentic",
+    "status": "pending",
+    "PSNR": null,
+    "SSIM": null,
+    "LPIPS": null
+  },
+  {
+    "dataset": "flowers",
+    "arm": "agentic",
+    "status": "pending",
+    "PSNR": null,
+    "SSIM": null,
+    "LPIPS": null
+  },
+  {
+    "dataset": "garden",
+    "arm": "agentic",
+    "status": "pending",
+    "PSNR": null,
+    "SSIM": null,
+    "LPIPS": null
+  },
+  {
+    "dataset": "kitchen",
+    "arm": "agentic",
+    "status": "pending",
+    "PSNR": null,
+    "SSIM": null,
+    "LPIPS": null
+  },
+  {
+    "dataset": "room",
+    "arm": "agentic",
+    "status": "pending",
+    "PSNR": null,
+    "SSIM": null,
+    "LPIPS": null
+  },
+  {
+    "dataset": "stump",
+    "arm": "agentic",
+    "status": "pending",
+    "PSNR": null,
+    "SSIM": null,
+    "LPIPS": null
+  },
+  {
+    "dataset": "treehill",
+    "arm": "agentic",
+    "status": "pending",
+    "PSNR": null,
+    "SSIM": null,
+    "LPIPS": null
+  }
+]

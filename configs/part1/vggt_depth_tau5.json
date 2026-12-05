@@ -1,0 +1,10 @@
+{
+  "method": "VGGT",
+  "branch": "depth",
+  "confidence_threshold": 5.0,
+  "preprocessing": "1024->518",
+  "point_cap": 100000,
+  "point_sampling": "global_random_seed42",
+  "post_BA": false,
+  "role": "official_default_threshold_baseline"
+}

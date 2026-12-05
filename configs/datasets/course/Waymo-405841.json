@@ -1,0 +1,5 @@
+{
+  "dataset": "Waymo-405841",
+  "cohort": "course",
+  "split": "protocols/splits/course/Waymo-405841.json"
+}

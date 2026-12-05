@@ -1,0 +1,9 @@
+{
+  "method": "VGGT",
+  "branch": "depth",
+  "preprocessing": "direct518",
+  "confidence_threshold": 5.0,
+  "point_cap": 100000,
+  "point_sampling": "equal_per_frame_quota",
+  "role": "historical_before_preprocessing_fix"
+}

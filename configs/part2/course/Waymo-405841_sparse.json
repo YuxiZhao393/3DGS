@@ -1,0 +1,10 @@
+{
+  "part": "part2",
+  "cohort": "course",
+  "dataset": "Waymo-405841",
+  "setting": "sparse",
+  "backend": "course",
+  "split": "protocols/splits/course/Waymo-405841.json",
+  "native_endpoint": true,
+  "extra_refinement_steps": 0
+}

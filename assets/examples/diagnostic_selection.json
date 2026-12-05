@@ -1,0 +1,167 @@
+[
+  {
+    "scene": "Waymo-405841",
+    "frame": "000096.png",
+    "selection": "Among the three committed first/middle/last test identities, maximize mean VGGT-minus-COLMAP absolute RGB error over a fixed square window and 13x13 grid. Diagnostic illustration, not representative average.",
+    "candidate_frames": [
+      "000000.png",
+      "000096.png",
+      "000192.png"
+    ],
+    "crop_xywh": [
+      79,
+      224,
+      192,
+      192
+    ],
+    "crop_error_gap": 0.14161769670252358,
+    "error_map": "Per-pixel mean absolute RGB difference on [0,1], shared magma scale [0,.2] for all methods, clipping above .2.",
+    "source_images": [
+      {
+        "part": "part1",
+        "dataset": "Waymo-405841",
+        "method": "COLMAP",
+        "frame": "000096.png",
+        "path": "assets/examples/part1/Waymo-405841/000096/COLMAP/render.png",
+        "source": "experiments/part1_3dgs_retrain_20261019_214845/runs/Waymo-405841/colmap/test/ours_45000/renders/000096.png",
+        "sha256": "b1df9764c28ca398bedb29f4b5278b2cc630246c172cfa203a628b1fd3dbfa94",
+        "selection": "first, middle and last lexicographic fixed test identities; all methods use their own estimated test cameras",
+        "step": 45000
+      },
+      {
+        "part": "part1",
+        "dataset": "Waymo-405841",
+        "method": "VGGT",
+        "frame": "000096.png",
+        "path": "assets/examples/part1/Waymo-405841/000096/VGGT/render.png",
+        "source": "experiments/part1_threshold_controls_20261120/runs/Waymo-405841/vggt/model/test/ours_45000/renders/000096.png",
+        "sha256": "b7ce461ebc34eb590b4fe381cbe777f231e9889052e989ee70c0842ed5d7a59e",
+        "selection": "first, middle and last lexicographic fixed test identities; all methods use their own estimated test cameras",
+        "step": 45000
+      },
+      {
+        "part": "part1",
+        "dataset": "Waymo-405841",
+        "method": "Omega",
+        "frame": "000096.png",
+        "path": "assets/examples/part1/Waymo-405841/000096/Omega/render.png",
+        "source": "experiments/part1_threshold_controls_20261120/runs/Waymo-405841/vggt-omega/model/test/ours_45000/renders/000096.png",
+        "sha256": "433be81abee8d86c1c0ccd1b4830086d8397583a68afadb3e411eea12ce9a7cf",
+        "selection": "first, middle and last lexicographic fixed test identities; all methods use their own estimated test cameras",
+        "step": 45000
+      }
+    ],
+    "checkpoint_step": 45000,
+    "camera_protocol": "Each method uses its own native estimated test camera; differences combine pose and appearance."
+  },
+  {
+    "scene": "DL3DV-2",
+    "frame": "frame_00001.png",
+    "selection": "Among the three committed first/middle/last test identities, maximize mean VGGT-minus-COLMAP absolute RGB error over a fixed square window and 13x13 grid. Diagnostic illustration, not representative average.",
+    "candidate_frames": [
+      "frame_00001.png",
+      "frame_00153.png",
+      "frame_00305.png"
+    ],
+    "crop_xywh": [
+      131,
+      19,
+      77,
+      77
+    ],
+    "crop_error_gap": 0.018727270522534083,
+    "error_map": "Per-pixel mean absolute RGB difference on [0,1], shared magma scale [0,.2] for all methods, clipping above .2.",
+    "source_images": [
+      {
+        "part": "part1",
+        "dataset": "DL3DV-2",
+        "method": "COLMAP",
+        "frame": "frame_00001.png",
+        "path": "assets/examples/part1/DL3DV-2/frame_00001/COLMAP/render.png",
+        "source": "experiments/part1_3dgs_retrain_20261019_214845/runs/DL3DV-2/colmap/test/ours_45000/renders/frame_00001.png",
+        "sha256": "a6dc98b931244f00605bc37891dfa428321f038a064a9c3f39493e8ca379d303",
+        "selection": "first, middle and last lexicographic fixed test identities; all methods use their own estimated test cameras",
+        "step": 45000
+      },
+      {
+        "part": "part1",
+        "dataset": "DL3DV-2",
+        "method": "VGGT",
+        "frame": "frame_00001.png",
+        "path": "assets/examples/part1/DL3DV-2/frame_00001/VGGT/render.png",
+        "source": "experiments/part1_threshold_controls_20261120/runs/DL3DV-2/vggt/model/test/ours_45000/renders/frame_00001.png",
+        "sha256": "10beca890095f6f7de75998a299b6abfaad0c5633923e0833ee8ea9f967c57df",
+        "selection": "first, middle and last lexicographic fixed test identities; all methods use their own estimated test cameras",
+        "step": 45000
+      },
+      {
+        "part": "part1",
+        "dataset": "DL3DV-2",
+        "method": "Omega",
+        "frame": "frame_00001.png",
+        "path": "assets/examples/part1/DL3DV-2/frame_00001/Omega/render.png",
+        "source": "experiments/part1_threshold_controls_20261120/runs/DL3DV-2/vggt-omega/model/test/ours_45000/renders/frame_00001.png",
+        "sha256": "54c8e75e72b8001752a7b4ba7efee10dc5de18be0e499218893c980fb8a830b7",
+        "selection": "first, middle and last lexicographic fixed test identities; all methods use their own estimated test cameras",
+        "step": 45000
+      }
+    ],
+    "checkpoint_step": 45000,
+    "camera_protocol": "Each method uses its own native estimated test camera; differences combine pose and appearance."
+  },
+  {
+    "scene": "Re10k-1",
+    "frame": "00000.png",
+    "selection": "Among the three committed first/middle/last test identities, maximize mean VGGT-minus-COLMAP absolute RGB error over a fixed square window and 13x13 grid. Diagnostic illustration, not representative average.",
+    "candidate_frames": [
+      "00000.png",
+      "00136.png",
+      "00272.png"
+    ],
+    "crop_xywh": [
+      5,
+      145,
+      77,
+      77
+    ],
+    "crop_error_gap": 0.13334942792544013,
+    "error_map": "Per-pixel mean absolute RGB difference on [0,1], shared magma scale [0,.2] for all methods, clipping above .2.",
+    "source_images": [
+      {
+        "part": "part1",
+        "dataset": "Re10k-1",
+        "method": "COLMAP",
+        "frame": "00000.png",
+        "path": "assets/examples/part1/Re10k-1/00000/COLMAP/render.png",
+        "source": "experiments/part1_3dgs_retrain_20261019_214845/runs/Re10k-1/colmap/test/ours_45000/renders/00000.png",
+        "sha256": "1dafeef5c8574f0fdd593214c92e72400edc2c00224f624685267c2ad7dcb1f5",
+        "selection": "first, middle and last lexicographic fixed test identities; all methods use their own estimated test cameras",
+        "step": 45000
+      },
+      {
+        "part": "part1",
+        "dataset": "Re10k-1",
+        "method": "VGGT",
+        "frame": "00000.png",
+        "path": "assets/examples/part1/Re10k-1/00000/VGGT/render.png",
+        "source": "experiments/part1_threshold_controls_20261120/runs/Re10k-1/vggt/model/test/ours_45000/renders/00000.png",
+        "sha256": "ede1757270126c182669a3430bf5cf6eeb5cb090322568cf61eb7648b3df711b",
+        "selection": "first, middle and last lexicographic fixed test identities; all methods use their own estimated test cameras",
+        "step": 45000
+      },
+      {
+        "part": "part1",
+        "dataset": "Re10k-1",
+        "method": "Omega",
+        "frame": "00000.png",
+        "path": "assets/examples/part1/Re10k-1/00000/Omega/render.png",
+        "source": "experiments/part1_threshold_controls_20261120/runs/Re10k-1/vggt-omega/model/test/ours_45000/renders/00000.png",
+        "sha256": "ca15db18529150f75772bafc5a640934290989729614e2992cb55d9d854bc7ee",
+        "selection": "first, middle and last lexicographic fixed test identities; all methods use their own estimated test cameras",
+        "step": 45000
+      }
+    ],
+    "checkpoint_step": 45000,
+    "camera_protocol": "Each method uses its own native estimated test camera; differences combine pose and appearance."
+  }
+]

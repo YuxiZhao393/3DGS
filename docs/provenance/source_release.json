@@ -1,0 +1,8 @@
+{
+  "source_delivery": "exports/course_project_parts1_3_20261205/repository",
+  "protected_original": "reports/archive/parts1_2_summary_20261122",
+  "original_workspace_modified": false,
+  "scientific_changes": "None intended. Active source path bindings, packaging and entry points are recorded separately.",
+  "GS_backends": "One base with exact expected-file manifests and patches.",
+  "i3dgs_commit": "cf4d5b9762359a1d6de76fb9abf7b3dc764c1a42"
+}

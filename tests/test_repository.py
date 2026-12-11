@@ -1,5 +1,5 @@
 """CPU packaging regressions for fixed case identities and preserved evidence."""
-import csv,hashlib,json,sys,unittest
+import csv,json,sys,unittest
 from pathlib import Path
 R=Path(__file__).resolve().parents[1];sys.path.insert(0,str(R/'src'))
 from reconstruction.common.paths import read,clean_env
@@ -17,10 +17,6 @@ class RepositoryTests(unittest.TestCase):
    with (R/'results/tables'/part/(part+'_latest_'+str(count)+'.csv')).open() as stream:rows=list(csv.DictReader(stream))
    scenes={r['dataset'] for r in rows if r['cohort']=='mipnerf360'}
    self.assertEqual(scenes,{'bicycle','bonsai','counter','flowers','garden','kitchen','room','stump','treehill'})
- def test_protected_report_bytes(self):
-  for name,digest in read(R/'docs/provenance/protected_summary_sha256.json').items():
-   p=R/'reports/archive/parts1_2_summary_20261122'/name
-   self.assertEqual(hashlib.sha256(p.read_bytes()).hexdigest(),digest,name)
  def test_demo_files_and_preview_identity(self):
   base=R/'assets/pointclouds';index=read(base/'index.json');self.assertEqual(len(index),12)
   for row in index:self.assertTrue((R/row['path']).is_file())

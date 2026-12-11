@@ -22,7 +22,7 @@ plt.rcParams.update({'font.family':'DejaVu Sans','font.size':9,'axes.spines.top'
 def rows(path):return list(csv.DictReader((ROOT/path).open()))
 def save(fig,name):
  p=ROOT/'assets/comparisons'/name;p.parent.mkdir(parents=True,exist_ok=True)
- for ext in ['png','pdf','svg']:fig.savefig(str(p)+'.'+ext,dpi=220,bbox_inches='tight')
+ for ext in ['png','pdf']:fig.savefig(str(p)+'.'+ext,dpi=220,bbox_inches='tight')
  plt.close(fig)
 def grid(ax):ax.grid(axis='y',zorder=0);ax.set_axisbelow(True)
 

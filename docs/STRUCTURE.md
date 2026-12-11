@@ -13,7 +13,6 @@ The repository is organized around scientific responsibility rather than submiss
 | `third_party/` + `patches/` | Original/adapted dependency sources and auditable experiment variants, without duplicate dated repositories |
 | `results/tables/` | Small complete numerical evidence and plotting inputs |
 | `assets/` | Selected figures, examples, GIFs, point samples and local demo |
-| `reports/combined/` | Full Part1–3 narrative; reports/archive preserves original requested evidence |
 | `docs/provenance/` | Recorded source origins, model inventory and pending-result status, not runnable server paths |
 | `tests/` | CPU checks; not GPU training prerequisites |
 

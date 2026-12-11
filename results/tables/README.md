@@ -1,6 +1,6 @@
 # Committed result evidence
 
-These small CSV/JSON files make the report auditable and regenerate paper figures. They are deliberately included in Git; full renders, Gaussian models, training directories and weight files are external.
+These small CSV/JSON files make the published results auditable and regenerate paper figures. They are deliberately included in Git; full renders, Gaussian models, training directories and weight files are external.
 
 | Folder | Main evidence |
 |---|---|

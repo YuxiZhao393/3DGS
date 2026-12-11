@@ -1,8 +1,8 @@
 # Paper figures and example selection
 
-New figures have matching `.png`, `.pdf` and `.svg` files. Use PDF/SVG for paper layout and PNG for GitHub. Rebuild with `scripts/paper/build_figures.py`; source CSV/JSON stays committed.
+New figures have matching `.png` and `.pdf` files. Use PDF for paper layout and PNG for GitHub; redundant SVG exports are excluded. Rebuild with `scripts/paper/build_figures.py`; source CSV/JSON stays committed.
 
-Mip-NeRF 360 is reported **separately for bicycle, bonsai, counter, flowers, garden, kitchen, room, stump and treehill**. Current README/report tables contain no cross-scene average; existing Mip charts already plot individual scene values. Part3 retains pending scenes explicitly. The original protected historical summary is preserved as evidence, while the current report removes its aggregate rows.
+Mip-NeRF 360 is reported **separately for bicycle, bonsai, counter, flowers, garden, kitchen, room, stump and treehill**. Current README tables contain no cross-scene average; existing Mip charts already plot individual scene values. Part3 retains pending scenes explicitly.
 
 | Figure | Evidence and reading |
 |---|---|
@@ -36,4 +36,6 @@ Part3 imported panels and metrics come from the December 4 package. Garden has o
 
 The preview is not an anisotropic Gaussian renderer, not a metric alignment, and not evidence of surface completeness. It intentionally avoids a few far outliers making one model appear as a tiny cluster. Exact model path, total Gaussian count, sample count and display transform accompany every JSON file. Full models remain outside Git.
 
-Open `demo/index.html` through a local HTTP server to rotate two previews and compare selected renders. No CDN JavaScript or network model download is required.
+Open `assets/demo/index.html` through a local HTTP server to rotate two previews and compare selected renders. No CDN JavaScript or network model download is required.
+
+Five byte-identical Part3 aliases were removed: `Waymo-405841_retained_min_delta.png` and the `bicycle`, `bonsai`, `counter`, `flowers` `*_retained_max_delta.png` files. Their corresponding `*_overview.png` files retain the same pixels. The other retained success/regression examples remain available.

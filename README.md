@@ -4,7 +4,7 @@
 
 **From dense initialization analysis to unposed reconstruction and generative refinement**
 
-[Complete report](reports/combined/report.md) · [Quantitative results](results/tables/README.md) · [Paper figures](docs/FIGURES.md) · [Reproducibility](docs/REPRODUCIBILITY.md) · [Visual demo](assets/demo/index.html)
+[Quantitative results](results/tables/README.md) · [Paper figures](docs/FIGURES.md) · [Reproducibility](docs/REPRODUCIBILITY.md) · [Visual demo](assets/demo/index.html)
 
 </div>
 
@@ -12,7 +12,7 @@
 
 This course research project studies where reconstruction quality comes from: multi-view geometry, learned geometric priors, observed-view coverage, and generated visual evidence. We compare COLMAP, VGGT and VGGT-Ω as dense-view initializers; reproduce the native i3dgs workflow for full and sparse unposed inputs; and extend sparse reconstruction with a GeoQuery–gsplat generation/optimization loop and a BRPO-inspired consistency module.
 
-The release contains the **complete Part 1–3 source collection, experiment configurations, auditable result tables, a combined Markdown report, and selected paper-ready visual evidence**. Full datasets, pretrained weights, environments and full Gaussian models remain external. The combined report is in Chinese; this README and the reproducibility guide are in English.
+The release contains the **complete Part 1–3 source collection, experiment configurations, auditable result tables and selected paper-ready visual evidence**. Full datasets, pretrained weights, environments and full Gaussian models remain external. This README and the reproducibility guide are in English.
 
 ## Research questions
 
@@ -75,7 +75,7 @@ Frame `frame_00001.png`; selected by the same diagnostic rule. Look for boundary
 
 </details>
 
-[Full 36-case metrics](results/tables/part1/part1_latest_36.csv) · [Convergence and training loss](assets/comparisons/part1/convergence_and_loss.png) · [Aligned trajectories](assets/comparisons/part1/trajectories_and_errors.png) · [Complete analysis](reports/combined/report.md)
+[Full 36-case metrics](results/tables/part1/part1_latest_36.csv) · [Convergence and training loss](assets/comparisons/part1/convergence_and_loss.png) · [Aligned trajectories](assets/comparisons/part1/trajectories_and_errors.png)
 
 ### Part 2 · Unposed reconstruction: Full vs Sparse
 
@@ -125,7 +125,7 @@ Full outperforms Sparse in all three rendering metrics on every Mip scene. DL3DV
 
 ![Part 2 Re10k sparse coverage failure at a shared test view](assets/comparisons/part2/Re10k-1_coverage_failure.png)
 
-ATE must be interpreted together with registered-camera coverage and alignment. Full/Sparse return different pose subsets; a smaller native ATE on fewer retained cameras does not establish a more accurate complete trajectory. [Full 24-case metrics](results/tables/part2/part2_latest_24.csv) · [Full three-view Re10k panel](assets/comparisons/part2/Re10k-1_comparison.png) · [Protocol and ATE discussion](reports/combined/report.md)
+ATE must be interpreted together with registered-camera coverage and alignment. Full/Sparse return different pose subsets; a smaller native ATE on fewer retained cameras does not establish a more accurate complete trajectory. [Full 24-case metrics](results/tables/part2/part2_latest_24.csv) · [Full three-view Re10k panel](assets/comparisons/part2/Re10k-1_comparison.png) · [Evaluation protocol](docs/provenance/part2/PROTOCOL.md)
 
 ### Part 3 · Generative refinement: real-only vs GeoQuery vs BRPO-aligned
 
@@ -188,7 +188,7 @@ Ordinary GeoQuery improves PSNR over matched real-only training in all three cou
 - Mip-NeRF 360: ordinary generation is available for **5/9** scenes and final consistency fusion for **4/9**. Missing results remain explicit in [availability.json](results/tables/part3/availability.json).
 - Qwen3.5-27B Agentic: duplicate-camera protection and CPU adaptation are implemented. Job **14341275** was submitted; **no completed Agentic quality result is included in this release**.
 
-[All stage metrics](results/tables/part3/all_stage_metrics.csv) · [Generation/fusion evidence](assets/comparisons/part3/Re10k-1_generation_R6.png) · [Runtime breakdown](assets/comparisons/part3/recorded_runtime.png) · [Detailed Part 3 report](reports/part3/report.md)
+[All stage metrics](results/tables/part3/all_stage_metrics.csv) · [Generation/fusion evidence](assets/comparisons/part3/Re10k-1_generation_R6.png) · [Runtime breakdown](assets/comparisons/part3/recorded_runtime.png)
 
 ## Repository organization
 
@@ -214,8 +214,6 @@ patches/                          Scientific backend variants and packaging path
 results/tables/                   Small machine-readable metrics and plotting inputs
 assets/comparisons/                Selected same-view comparisons, curves and error maps
 assets/{examples,pointclouds,videos,demo}/
-reports/combined/report.md         Complete three-part report
-reports/archive/                  Byte-preserved original Part 1/2 summary
 
 docs/                             Reproduction, environments, provenance and Git workflow
 tests/                            CPU repository, camera-identity and demo checks
@@ -234,13 +232,12 @@ python3 -m unittest discover -s tests -p 'test_repository.py'
 python3 -m venv .venv-paper
 python3 scripts/data/install_paper.py --python .venv-paper/bin/python
 .venv-paper/bin/python scripts/paper/build_figures.py
-python3 scripts/paper/build_reports.py
 
 python3 -m http.server 8000 --bind 127.0.0.1
 # Open http://127.0.0.1:8000/assets/demo/
 ```
 
-Reading tables/report and verifying the release needs no GPU. Figures include PNG/PDF/SVG. The demo uses sampled Gaussian centers and retained rendered images; it is not a full Gaussian renderer. See the [figure-selection protocol](docs/FIGURES.md) for ordinary examples, diagnostic difficult regions and shared error scales.
+Reading tables and verifying the release needs no GPU. Figures include PNG/PDF. The demo uses sampled Gaussian centers and retained rendered images; it is not a full Gaussian renderer. See the [figure-selection protocol](docs/FIGURES.md) for ordinary examples, diagnostic difficult regions and shared error scales.
 
 ## Reproduce or extend experiments
 

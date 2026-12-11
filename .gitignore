@@ -25,6 +25,21 @@ dist/
 *.tar
 *.tar.gz
 *.zip
-# Preserve the explicitly requested original summary, including its small historical ZIP.
-!/reports/archive/parts1_2_summary_20261122/history/package_before_best_bold.zip
 .DS_Store
+
+# Public release exclusions requested on 2026-12-11.
+/third_party/gaussian_splatting/submodules/diff-gaussian-rasterization/third_party/glm/doc/
+/third_party/gaussian_splatting/submodules/diff-gaussian-rasterization/third_party/glm/test/
+/third_party/i3dgs/submodules/Depth-Anything-V2/metric_depth/dataset/splits/
+/third_party/i3dgs/submodules/xfeat/notebooks/
+/third_party/i3dgs/submodules/xfeat/assets/
+/third_party/vggt_omega/training/valid_seqs/
+/third_party/mast3r/assets/
+/third_party/GeoQuery/assets/
+/reports/
+/assets/comparisons/**/*.svg
+/assets/comparisons/part3/Waymo-405841_retained_min_delta.png
+/assets/comparisons/part3/bicycle_retained_max_delta.png
+/assets/comparisons/part3/bonsai_retained_max_delta.png
+/assets/comparisons/part3/counter_retained_max_delta.png
+/assets/comparisons/part3/flowers_retained_max_delta.png

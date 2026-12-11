@@ -1,11 +1,11 @@
-![banner](assets/mast3r.jpg)
+![banner](https://raw.githubusercontent.com/naver/mast3r/f5209afc300cec36239a7ac992263f36847bbba0/assets/mast3r.jpg)
 
 Official implementation of `Grounding Image Matching in 3D with MASt3R`  
 [[Project page](https://europe.naverlabs.com/blog/mast3r-matching-and-stereo-3d-reconstruction/)], [[MASt3R arxiv](https://arxiv.org/abs/2406.09756)], [[DUSt3R arxiv](https://arxiv.org/abs/2312.14132)]  
 
-![Example of matching results obtained from MASt3R](assets/examples.jpg)
+![Example of matching results obtained from MASt3R](https://raw.githubusercontent.com/naver/mast3r/f5209afc300cec36239a7ac992263f36847bbba0/assets/examples.jpg)
 
-![High level overview of MASt3R's architecture](assets/mast3r_archi.jpg)
+![High level overview of MASt3R's architecture](https://raw.githubusercontent.com/naver/mast3r/f5209afc300cec36239a7ac992263f36847bbba0/assets/mast3r_archi.jpg)
 
 ```bibtex
 @misc{mast3r_eccv24,
@@ -233,7 +233,7 @@ Visit `http://localhost:7860/` to access the web UI (or replace `localhost` with
 
 ___
 
-![demo](assets/demo.jpg)
+![demo](https://raw.githubusercontent.com/naver/mast3r/f5209afc300cec36239a7ac992263f36847bbba0/assets/demo.jpg)
 
 ## Usage
 ### Usage MASt3R
@@ -315,7 +315,7 @@ if __name__ == '__main__':
 
 </details>
 
-![matching example on croco pair](assets/matching.jpg)
+![matching example on croco pair](https://raw.githubusercontent.com/naver/mast3r/f5209afc300cec36239a7ac992263f36847bbba0/assets/matching.jpg)
 
 ### Usage DUNE+MASt3R
 

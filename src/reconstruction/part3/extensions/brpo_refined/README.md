@@ -34,6 +34,6 @@ The current submission is recorded under
 and releases them after success or failure. It does not overwrite an existing run.
 
 The success condition requires **one common variant** to exceed the existing
-single-reference 14k PSNR in all three course scenes. The report contains all
+single-reference 14k PSNR in all three course scenes. The result tables retain
 variants and PSNR/SSIM/LPIPS results, including failures. Reference-proxy gains
 and successful CPU checks do not establish independent-test improvement.

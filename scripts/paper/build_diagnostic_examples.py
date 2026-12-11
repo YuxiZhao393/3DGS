@@ -48,7 +48,7 @@ def main():
         fig.subplots_adjust(left=.02,right=.93,bottom=.07,top=.94,wspace=.08,hspace=.25)
         bar=fig.colorbar(heat,cax=fig.add_axes([.95,.09,.012,.21]));bar.set_label('Mean |RGB − reference|')
         output=ROOT/'assets/comparisons/part1'/('diagnostic_'+scene)
-        for ext in ['png','pdf','svg']:fig.savefig(str(output)+'.'+ext,dpi=220,bbox_inches='tight')
+        for ext in ['png','pdf']:fig.savefig(str(output)+'.'+ext,dpi=220,bbox_inches='tight')
         plt.close(fig)
         manifest.append(dict(scene=scene,frame=name,selection='Among the three committed first/middle/last test identities, maximize mean VGGT-minus-COLMAP absolute RGB error over a fixed square window and 13x13 grid. Diagnostic illustration, not representative average.',
             candidate_frames=sorted({r['frame'] for r in subset}),crop_xywh=[int(x),int(y),side,side],crop_error_gap=score,

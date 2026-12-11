@@ -60,7 +60,7 @@ GeoQuery improves rendered novel views by querying **geometry-aligned reference 
 ### Method Pipeline
 
 <p align="center">
-  <img src="assets/method_pipeline.png" alt="GeoQuery method pipeline" width="95%">
+  <img src="https://raw.githubusercontent.com/Xiaoc7/GeoQuery/8439c4ffdf87783c9dbc29329c72df77ab13e01d/assets/method_pipeline.png" alt="GeoQuery method pipeline" width="95%">
 </p>
 
 <p align="center"><i>

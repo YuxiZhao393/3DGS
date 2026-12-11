@@ -1,6 +1,6 @@
 # Reproducing the experiments
 
-The repository contains actual code and small result evidence. A Git clone does not include full datasets, trained scenes, optimizer states or pretrained weights. The published GPU runs predate this layout; this release validates packaging on CPU, not a fresh GPU reproduction.
+The repository contains actual code, metric tables and selected visual evidence. Full datasets, trained scenes, optimizer states and pretrained weights stay external. Start with [DATASETS.md](DATASETS.md) for download sources and exact CPU data preparation. The published GPU runs predate this layout; packaging checks do not establish a fresh GPU reproduction.
 
 ## Environments and resources
 
@@ -8,24 +8,9 @@ Use independent method environments; do not install every dependency into one en
 
 Copy `configs/paths.example.yaml` to ignored `configs/paths.local.json`. Configure explicit interpreter paths, model locations and the COLMAP binary. JSON-compatible YAML avoids requiring a YAML package just to plan an experiment. Optional `library_dirs` maps interpreter names to explicit shared-library directories; it changes only a launched process environment, not an installed environment.
 
-Expected data layouts:
+Use `scripts/data/prepare_dataset.py` with the commands in [the data guide](DATASETS.md#2-在-cpu-上准备-fullsparse-输入). It creates RGB-only Full/Sparse inputs, exact test lists and per-image hash manifests from the committed split identities. Course raw calibration/reference layouts and Mip reference JSONs are documented there. Mip reference paths can be relocated with `reference_prefix_map`; reference poses are consumed by independent evaluation, not the initializer.
 
-```text
-course_raw/                         # Original course RGB/calibration/reference files
-├── 405841/FRONT/{rgb,gt,gt_old,...}/
-├── DL3DV-2/{rgb,cameras.json,...}/
-└── Re10k-1/{images,cameras.json,...}/
-course_prepared/<scene>/
-├── manifest.json                   # Original prepared hashes, identities, sizes, K
-├── test_names.txt
-├── full/images/
-├── sparse/images/
-└── evaluation/images/
-mip_prepared/<scene>/               # Same manifest/full/sparse/evaluation structure
-mip_reference/<scene>.json          # References the released COLMAP binary files
-```
-
-`protocols/splits/` contains exact names used for the reported tables; it is not the full prepared-image hash manifest. Restore prepared images/manifests from the resource package, or regenerate them with the same preprocessing and verify their identities/hashes. Do not simply substitute an arbitrary full-dataset download. Mip references can be relocated using the local file's `reference_prefix_map`; reference poses are consumed by independent evaluation, not the initializer.
+Only selected renders and 12 small point-cloud previews are included for inspection. The external [Part 3 model inventory](provenance/external_models_part3.json) indexes completed result models without embedding them. Final PLYs support rendering but cannot replace optimizer/RNG state for exact continuation. Historical absolute paths in that inventory and the result tables describe original resources; configure live bindings in the local paths file.
 
 ## Part1 and Part2
 

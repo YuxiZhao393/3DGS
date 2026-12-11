@@ -4,7 +4,7 @@
 
 **From dense initialization analysis to unposed reconstruction and generative refinement**
 
-[Quantitative results](results/tables/README.md) · [Paper figures](docs/FIGURES.md) · [Reproducibility](docs/REPRODUCIBILITY.md) · [Visual demo](assets/demo/index.html)
+[Datasets](docs/DATASETS.md) · [Quantitative results](results/tables/README.md) · [Paper figures](docs/FIGURES.md) · [Reproducibility](docs/REPRODUCIBILITY.md) · [Visual demo](assets/demo/index.html)
 
 </div>
 
@@ -215,7 +215,7 @@ results/tables/                   Small machine-readable metrics and plotting in
 assets/comparisons/                Selected same-view comparisons, curves and error maps
 assets/{examples,pointclouds,videos,demo}/
 
-docs/                             Reproduction, environments, provenance and Git workflow
+docs/                             Dataset setup, reproduction, figure rules and source evidence
 tests/                            CPU repository, camera-identity and demo checks
 ```
 
@@ -241,7 +241,7 @@ Reading tables and verifying the release needs no GPU. Figures include PNG/PDF. 
 
 ## Reproduce or extend experiments
 
-Read [REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) for resource layouts and environment requirements. Copy `configs/paths.example.yaml` to the ignored `configs/paths.local.json` and supply your data, weights, environment interpreters and COLMAP binary. The template uses JSON syntax, which is also valid YAML.
+Start with [DATASETS.md](docs/DATASETS.md) for download sources, the exact course subset, CPU Full/Sparse preparation and path setup. Read [REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) for environment and execution requirements. Copy `configs/paths.example.yaml` to the ignored `configs/paths.local.json` and supply your data, weights, environment interpreters and COLMAP binary. The template uses JSON syntax, which is also valid YAML.
 
 ```bash
 # Inspect a case without loading models, changing files or using a GPU.
@@ -271,12 +271,31 @@ The reorganized entry points and backend reconstruction have been checked on CPU
 
 ## Evaluation caveats
 
+Historical Part 1 baseline settings are recorded in [historical_baselines.json](configs/part1/historical_baselines.json); current launch recipes remain separate. Part 2 common-camera pose intersections are retained in [actual_common_pose_metrics.csv](results/tables/part2/actual_common_pose_metrics.csv), including cases with too few common cameras for a trajectory comparison.
+
 - Part 1 initialization sees all dense input RGB, including test identities; test images are excluded from the Gaussian image loss. This is not an initialization-blind held-out protocol.
 - Part 2 Full retains the native feature/bootstrap treatment of held-out RGB, while excluding test keyframes from Gaussian image supervision. Sparse inputs exclude common test images.
 - Part 2/3 common-camera evaluation uses one global Sim(3) from non-test registered cameras, without per-test pose/exposure fitting. Part 3 planning uses known target extrinsics, never test RGB.
 - ATE must be read with alignment, units and registered-camera coverage. Mip-NeRF 360 references are released SfM estimates; only the Waymo course trajectory has metric units in these tables.
 - Opacity coverage and sampled Gaussian centers are diagnostics, not ground-truth surface completeness. The demo is a lightweight center-point preview, not a full Gaussian renderer.
 - Final steps are predeclared endpoints, not a test-score-selected best checkpoint. More optimization or more generation rounds need not improve every metric.
+
+## Development and updates
+
+Edit methods under the matching `src/reconstruction/partN/` and keep upstream variants in `patches/`. Use explicit case configs, fixed split identities and new output directories. Import metrics only from completed evaluations; keep Pending entries until independently evaluated. CPU checks are development tools, not production GPU startup tests.
+
+After intentional source/asset changes, stage the intended files, regenerate the release manifest and run the CPU checks before committing:
+
+```bash
+git add .
+python3 scripts/check_release.py --write-manifest
+python3 -m unittest discover -s tests -p 'test_repository.py'
+python3 -m unittest discover -s tests/agentic -p 'test_camera_identity.py'
+git add docs/provenance/release_manifest.json
+git diff --cached --check
+```
+
+Installed environments, full datasets, pretrained weights, full scene models and optimizer/RNG checkpoints stay outside Git. Transfer those resources separately and configure each server's ignored paths file.
 
 ## Sources and terms
 

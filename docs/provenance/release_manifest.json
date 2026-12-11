@@ -15,12 +15,12 @@
       "sha256": "17807dc4ec2d73fb7994e4028834d8eaf4338691767ca3fb21917df5458e458d"
     },
     "README.md": {
-      "bytes": 21214,
-      "sha256": "4b1f0d41949237a7c66e5a79e71846e41020d992207d3921cb22751c58dc43c2"
+      "bytes": 22768,
+      "sha256": "08a08d0eb1cee12c194d816da1c9bda4ca66c75cd858e0369fbc347ebb7309b0"
     },
     "THIRD_PARTY.md": {
-      "bytes": 3571,
-      "sha256": "064d86943389e8e3c7a0be0a12ef9623b8346243f3289e1b59e511063c84ffc6"
+      "bytes": 3509,
+      "sha256": "3cd0a17b1f679bf86792f8405d74bf9c7d527dd85726a79a948bd1f3b6aa6d5b"
     },
     "assets/comparisons/overview/pipeline.pdf": {
       "bytes": 27042,
@@ -594,6 +594,10 @@
       "bytes": 877,
       "sha256": "c67c0c38c0de9bfc2aae5b233d3d00412bdd49903d7f20cf002a9994805e61bf"
     },
+    "configs/part1/historical_baselines.json": {
+      "bytes": 696,
+      "sha256": "a6dd00ac608b9bab3b33c4f4b8030ac99f00953f9f4d51c353a25e6d7bd207ce"
+    },
     "configs/part1/mipnerf360/bicycle_colmap.json": {
       "bytes": 654,
       "sha256": "6c66dcbcbff3cc8344a8d15de8b8d4fb187782c976cce1b79c1f40204fa71ddc"
@@ -974,37 +978,17 @@
       "bytes": 1141,
       "sha256": "d39f2fbbc55c45d35d5cd6535d578cd766951d47505f37d4ab851fd9391684ad"
     },
-    "docs/ASSETS.md": {
-      "bytes": 1995,
-      "sha256": "dd4a25b55667bb0f45b327485f82a974d891f8af8ea7355816d7b7646efa7de9"
-    },
-    "docs/DEVELOPMENT.md": {
-      "bytes": 910,
-      "sha256": "28eb23831cf3183e5abcfd989375525bf9f1802124e697a690fd4c872b47bb43"
+    "docs/DATASETS.md": {
+      "bytes": 7433,
+      "sha256": "72e54f67c3484778606901dafe7abdeb33b21a157b7a6294ca078789c5aee5a6"
     },
     "docs/FIGURES.md": {
       "bytes": 5578,
       "sha256": "bd9fac1af52d770ed342d83565611af412717c1a8b28ec5cd05b9c46ffdbfa82"
     },
-    "docs/GITHUB.md": {
-      "bytes": 1370,
-      "sha256": "64aad0392ee41e955c0dc81a1fa7d852e290cc8b2b80c6b3918031288cb7f755"
-    },
-    "docs/REORGANIZATION.md": {
-      "bytes": 1339,
-      "sha256": "8ad30a3e15e7f95ed80b515ad410d86f41aec0ca52b7bcf9de608a0935958940"
-    },
     "docs/REPRODUCIBILITY.md": {
-      "bytes": 6785,
-      "sha256": "95471a85369c9ce21d31c4031c818bea6c0ed1be5b89af75238d58e52cfdfc94"
-    },
-    "docs/STRUCTURE.md": {
-      "bytes": 1753,
-      "sha256": "83620018f97f07abd27ab53ef6bca87ca1844ae2204589ddd9d9363fc9e0d72f"
-    },
-    "docs/THIRD_PARTY.md": {
-      "bytes": 155,
-      "sha256": "c934d5c3c0a37cc39358823fd8b4c3dba70c53825d1cee4ba563b5d20fdf7336"
+      "bytes": 6685,
+      "sha256": "6617122cc1039d414d1a005ba4a397152be106e0b0e9eb050ae901d9e053c018"
     },
     "docs/environment/agent/constraints-agent.txt": {
       "bytes": 61,
@@ -1038,45 +1022,13 @@
       "bytes": 4533,
       "sha256": "859075516bcd5e376e136ed7d14b21db8b27f03b3cb7808c51ea22f77c843575"
     },
-    "docs/provenance/export_adaptations.json": {
-      "bytes": 1310,
-      "sha256": "75ea9bc8e4143dce3fbd93df6ba090089b3007e9ae1bc836c0f33424646da2dc"
-    },
     "docs/provenance/external_models_part3.json": {
       "bytes": 21846,
       "sha256": "dbe08231e58eada6366c07413d709fa9d90972186dccba062d3df5c30f8cf9f7"
     },
-    "docs/provenance/historical_configs/cancellation_20261127.json": {
-      "bytes": 636,
-      "sha256": "072395d46cd4fa81832854608933bf75670dd0e091eb516bb0af573565a39533"
-    },
-    "docs/provenance/historical_configs/omega_legacy.json": {
-      "bytes": 221,
-      "sha256": "1f524cfe8dd5348a691864020f92ff8649cd8771675bd900629967664307ade5"
-    },
-    "docs/provenance/historical_configs/scheduling_update_20261127.json": {
-      "bytes": 933,
-      "sha256": "81973ba4d6cdff1b87c8227ec30db907b0e67f9db47fd53e33d2d95b74d298ba"
-    },
-    "docs/provenance/historical_configs/vggt_original_preprocessing.json": {
-      "bytes": 224,
-      "sha256": "1d481589c79820a5d41e638d5f6bee10a128e48fe2ffdb8c08c575c48fa3df65"
-    },
-    "docs/provenance/historical_launchers/course_3dgs_run_one.py": {
-      "bytes": 8629,
-      "sha256": "a4ac6db45bec5c43d7351c6cdd9236f1143f4525e83a35fc49218770cfe75dd3"
-    },
     "docs/provenance/part2/PROTOCOL.md": {
-      "bytes": 6864,
-      "sha256": "663e33405679bf5d93f4f5fcc655f592708af1464855a17b4b7b9df1fcc87377"
-    },
-    "docs/provenance/part2/actual_common_pose_metrics.csv": {
-      "bytes": 679,
-      "sha256": "7026b6aff023dcb1ad722532dfe193f3dcd1a444ecca025cc24833302ed6a04a"
-    },
-    "docs/provenance/part2/official_adaptations.patch": {
-      "bytes": 10971,
-      "sha256": "6ee148e9ac1ee101df829ff47c0eea552fef64e306cb45109485cf0585e3db26"
+      "bytes": 6711,
+      "sha256": "5bda612559ff8de3d4b9081f140e8e7507a168cd3598fb010fd08320bde02078"
     },
     "docs/provenance/part2/official_source_hashes.json": {
       "bytes": 9171,
@@ -1085,38 +1037,6 @@
     "docs/provenance/part2/source_origin.json": {
       "bytes": 2633,
       "sha256": "30a3e12f82c9a4840400a53e2bd502607c09166834d06d6a347be88a6d9a498f"
-    },
-    "docs/provenance/pending_agentic/qwen35_cpu_receipt.json": {
-      "bytes": 1159,
-      "sha256": "6b77a364e2de7996d3404b3ac67a7cd6fe95989c454840e0e91d835d937257b6"
-    },
-    "docs/provenance/pending_agentic/qwen35_submission.json": {
-      "bytes": 738,
-      "sha256": "dfb1e2fc0c03e215a29f7986d98f1b1126d210882db2ec5c282aea01789880e8"
-    },
-    "docs/provenance/qwen35_download_receipt.json": {
-      "bytes": 258,
-      "sha256": "4d32d0f986dfc7ad94530ce3891579ddf077512e42a919aec28a22c552906707"
-    },
-    "docs/provenance/reorganization.json": {
-      "bytes": 876,
-      "sha256": "6ec9a071cf2aa33a3baa2cc7b184fde74b6e4ffc720e7693b95d4f81ddee2107"
-    },
-    "docs/provenance/reorganization_validation.json": {
-      "bytes": 1013,
-      "sha256": "01770804d9a8ea4e86df659cf760c270e0d3a7024f8898a584d6b26da82e348a"
-    },
-    "docs/provenance/scientific_code_check.json": {
-      "bytes": 4125,
-      "sha256": "0091871b306646899d6aebed2d0ed80849eb6b4b09ae42d7a7c8ad7c9ab134d0"
-    },
-    "docs/provenance/source_collection.json": {
-      "bytes": 472776,
-      "sha256": "3508f5a3011d1af225dbc8c7cb05aaa6463d68a5ca6dc5aedfb49cec6236752f"
-    },
-    "docs/provenance/source_release.json": {
-      "bytes": 562,
-      "sha256": "3cb935b12eafdd22b5cb69948d4bb572796975a83c7631723a03d8a6381c959c"
     },
     "docs/provenance/sources.json": {
       "bytes": 6501,
@@ -1283,8 +1203,8 @@
       "sha256": "a7cb9633e0c53ecfb20fdca9005f350b9e8304fd5957fe9a1dea0a9b450c27e8"
     },
     "results/tables/README.md": {
-      "bytes": 1024,
-      "sha256": "24ea86fb5dc217276b778c6b37c657c287a45c29dffc2c4fa06138088663a367"
+      "bytes": 1272,
+      "sha256": "ea6c8e12e882f72c7fbb30f6d4413796bd43fd61adbe1f550069f4b333d2bbe7"
     },
     "results/tables/part1/mip_vggt_threshold_5_to_2.csv": {
       "bytes": 2711,
@@ -1313,6 +1233,10 @@
     "results/tables/part1/trajectories.json": {
       "bytes": 334882,
       "sha256": "c0f3713f9a95ad62c4db551f3b5367cf3b96da03b0e9153fb9552f9934913c13"
+    },
+    "results/tables/part2/actual_common_pose_metrics.csv": {
+      "bytes": 679,
+      "sha256": "7026b6aff023dcb1ad722532dfe193f3dcd1a444ecca025cc24833302ed6a04a"
     },
     "results/tables/part2/part2_latest_24.csv": {
       "bytes": 9070,
@@ -1369,6 +1293,10 @@
     "scripts/data/install_paper.py": {
       "bytes": 1156,
       "sha256": "77fdf61b21d8bf3b8cc6325d6e4258eb7f02bc0cf30e9cbacd1fe27474d20524"
+    },
+    "scripts/data/prepare_dataset.py": {
+      "bytes": 10745,
+      "sha256": "98f6b034e7b2aa63f609f77758ab14b9ceef98de2825e58a73409fb0881db3a0"
     },
     "scripts/data/prepare_part3.py": {
       "bytes": 4842,

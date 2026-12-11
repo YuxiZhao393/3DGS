@@ -1,9 +1,0 @@
-{
-  "model": "Qwen/Qwen3.5-27B",
-  "source": "ModelScope",
-  "files_verified": 24,
-  "manifest_sha256": "79f779f7cf07b9ae4d38586855188b8a77aa79293e642ef77d12b93c1713cb1c",
-  "bytes": 55586166493,
-  "completed_at": 1796437847.3219666,
-  "proxy_used": false
-}

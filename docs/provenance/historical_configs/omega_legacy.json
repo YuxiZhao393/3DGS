@@ -1,9 +1,0 @@
-{
-  "method": "Omega",
-  "branch": "depth",
-  "confidence": "per-frame upper50%",
-  "depth_edge_filter": false,
-  "point_cap": 100000,
-  "point_sampling": "equal_per_frame_quota",
-  "role": "historical_export_baseline"
-}
